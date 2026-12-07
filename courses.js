@@ -17,3 +17,85 @@ const COURSES = [
   { code: "PSY 101", title: "Introduction to Psychology", units: 2, status: "Elective" },
   { code: "CLL 103", title: "Introduction to Latin for Lawyers", units: 2, status: "Elective" },
 ];
+
+const FILTERS = ["All", "Compulsory", "Elective"];
+let activeFilter = "All";
+
+function renderFilters() {
+  const bar = document.getElementById("filters");
+  bar.innerHTML = "";
+
+  FILTERS.forEach((name) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = name === activeFilter ? "pill active" : "pill";
+    button.textContent = name;
+    button.addEventListener("click", () => {
+      activeFilter = name;
+      renderFilters();
+      renderCourses();
+    });
+    bar.append(button);
+  });
+}
+
+function renderCourses() {
+  const list = document.getElementById("courseList");
+  list.innerHTML = "";
+
+  const shown = COURSES.filter((course) => activeFilter === "All" || course.status === activeFilter);
+  const units = shown.reduce((sum, course) => sum + course.units, 0);
+
+  shown.forEach((course) => {
+    const row = document.createElement("li");
+    row.className = "course";
+
+    const code = document.createElement("span");
+    code.className = "course-code";
+    code.textContent = course.code;
+
+    const title = document.createElement("span");
+    title.className = "course-title";
+    title.textContent = course.title;
+
+    const meta = document.createElement("span");
+    meta.className = "course-meta";
+
+    const status = document.createElement("span");
+    status.className = `badge badge-${course.status.toLowerCase()}`;
+    status.textContent = course.status;
+
+    const unit = document.createElement("span");
+    unit.className = "course-units";
+    unit.textContent = `${course.units} units`;
+
+    meta.append(status, unit);
+    row.append(code, title, meta);
+    list.append(row);
+  });
+
+  document.getElementById("courseSummary").textContent = `${shown.length} courses, ${units} units`;
+}
+
+function renderResource() {
+  const box = document.getElementById("resource");
+  const heading = document.createElement("h3");
+  heading.textContent = COURSE_INFO.resource.title;
+
+  const text = document.createElement("p");
+  text.textContent = COURSE_INFO.resource.text;
+
+  const link = document.createElement("a");
+  link.className = "btn";
+  link.href = COURSE_INFO.resource.link;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Open the folder";
+
+  box.append(heading, text, link);
+}
+
+document.getElementById("sessionNote").textContent = COURSE_INFO.note;
+renderResource();
+renderFilters();
+renderCourses();
