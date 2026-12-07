@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141012">
+  <title>Checklist | LLB’31 Freshers Hub</title>
+  <meta name="description" content="Documents for clearance, fees to budget for and things to do now, as a tickable checklist for UI freshers.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Checklist | LLB’31 Freshers Hub">
+  <meta property="og:description" content="Documents for clearance, fees to budget for and things to do now, as a tickable checklist for UI freshers.">
+  <meta property="og:image" content="https://REPLACE-WITH-YOUR-LINK/og-image.png">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="site-top">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="UI LLB’31 logo" class="logo">
+      <span>LLB’31 Freshers Hub</span>
+    </a>
+  </header>
+  <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="calendar.html">Dates</a>
+      <a href="checklist.html" aria-current="page">Checklist</a>
+      <a href="courses.html">Courses</a>
+      <a href="law-freshers.html">Law Freshers</a>
+      <a href="mindset.html">Mindset</a>
+      <a href="contacts.html">Who to ask</a>
+  </nav>
+</div>
+
+<main class="container">
+<h1 class="page-title">Get ready checklist</h1>
+<p class="lead">Tick things off as you go. Your ticks are saved on this phone, so they will still be here next time.</p>
+
+<div class="panel total">
+  <p id="totalText" class="total-text"></p>
+  <div class="bar"><div class="bar-fill" id="totalBar"></div></div>
+</div>
+
+<div id="sections"></div>
+
+<button type="button" class="btn btn-ghost" id="resetBtn">Clear all ticks</button>
+</main>
+
+<footer class="site-footer">
+  <p><a class="share-link" data-share href="#">Share this site on WhatsApp</a></p>
+  <p>Coded by <a href="https://github.com/DevAdeh" target="_blank" rel="noopener">DevAdeh</a> &middot; <span data-year></span></p>
+  <p class="fine">An unofficial class website. Dates and amounts come from class group messages, so always confirm on official UI channels.</p>
+</footer>
+
+<script src="site.js"></script>
+<script src="checklist.js"></script>
+</body>
+</html>

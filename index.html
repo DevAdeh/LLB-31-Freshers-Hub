@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141012">
+  <title>LLB’31 Freshers Hub | Countdown</title>
+  <meta name="description" content="Countdown to physical resumption, key dates, a preparation checklist and fresher tips for UI LLB’31.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LLB’31 Freshers Hub | Countdown">
+  <meta property="og:description" content="Countdown to physical resumption, key dates, a preparation checklist and fresher tips for UI LLB’31.">
+  <meta property="og:image" content="https://REPLACE-WITH-YOUR-LINK/og-image.png">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="site-top">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="UI LLB’31 logo" class="logo">
+      <span>LLB’31 Freshers Hub</span>
+    </a>
+  </header>
+  <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="calendar.html">Dates</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="courses.html">Courses</a>
+      <a href="law-freshers.html">Law Freshers</a>
+      <a href="mindset.html">Mindset</a>
+      <a href="contacts.html">Who to ask</a>
+  </nav>
+</div>
+
+<main class="container">
+<section class="hero">
+  <p class="eyebrow">University of Ibadan &middot; LLB’31</p>
+  <h1>Countdown to physical resumption</h1>
+  <p class="target" data-target-label="resumption"></p>
+  <div class="countdown" data-countdown="resumption" data-done="Resumption is here. Go and read!">
+        <div class="unit"><span data-unit="days">--</span><small>days</small></div>
+        <div class="unit"><span data-unit="hours">--</span><small>hours</small></div>
+        <div class="unit"><span data-unit="minutes">--</span><small>minutes</small></div>
+        <div class="unit"><span data-unit="seconds">--</span><small>seconds</small></div>
+      </div>
+  <div class="hero-actions" id="heroActions">
+    <a class="btn" data-share href="#">Share on WhatsApp</a>
+  </div>
+  <p class="hero-note">This date comes from the class group’s countdown. Confirm it on official UI notices.</p>
+</section>
+
+<section class="section">
+  <h2>Notice board</h2>
+  <ul class="notice-list" id="noticeList"></ul>
+</section>
+
+<section class="section">
+  <h2>What is happening next</h2>
+  <div class="panel" id="nextEvent"></div>
+</section>
+
+<section class="section">
+  <h2>While you wait</h2>
+  <div class="mini-grid">
+    <div class="panel mini">
+      <h3>Ramadan 🌙</h3>
+      <p class="muted">Approximate. It depends on the moon sighting.</p>
+      <div class="countdown" data-countdown="ramadan" data-done="Ramadan has begun.">
+        <div class="unit"><span data-unit="days">--</span><small>days</small></div>
+        <div class="unit"><span data-unit="hours">--</span><small>hours</small></div>
+        <div class="unit"><span data-unit="minutes">--</span><small>minutes</small></div>
+        <div class="unit"><span data-unit="seconds">--</span><small>seconds</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Explore</h2>
+  <div class="grid">
+    <a class="card link-card" href="calendar.html"><h3>Dates</h3><p>The registration, orientation and resumption timeline.</p></a>
+    <a class="card link-card" href="checklist.html"><h3>Checklist</h3><p>Documents and fees to get ready, with ticks that stay saved.</p></a>
+    <a class="card link-card" href="courses.html"><h3>Courses</h3><p>The 100 Level courses, with units and status.</p></a>
+    <a class="card link-card" href="law-freshers.html"><h3>Law Freshers</h3><p>Class name vote and the two freshmen groups.</p></a>
+    <a class="card link-card" href="contacts.html"><h3>Who to ask</h3><p>Your interim class reps and how to reach them.</p></a>
+    <a class="card link-card" href="mindset.html"><h3>Mindset</h3><p>Fresher advice and legal maxims, with a joke or two.</p></a>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Maxim of the day</h2>
+  <div class="panel maxim" id="maximBox"></div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p><a class="share-link" data-share href="#">Share this site on WhatsApp</a></p>
+  <p>Coded by <a href="https://github.com/DevAdeh" target="_blank" rel="noopener">DevAdeh</a> &middot; <span data-year></span></p>
+  <p class="fine">An unofficial class website. Dates and amounts come from class group messages, so always confirm on official UI channels.</p>
+</footer>
+
+<script src="site.js"></script>
+<script src="notices.js"></script>
+<script src="countdown.js"></script>
+</body>
+</html>
