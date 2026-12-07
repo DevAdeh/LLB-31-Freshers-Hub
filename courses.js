@@ -16,6 +16,7 @@ const COURSES = [
   { code: "POS 103", title: "Organisation of Government", units: 2, status: "Compulsory" },
   { code: "PSY 101", title: "Introduction to Psychology", units: 2, status: "Elective" },
   { code: "CLL 103", title: "Introduction to Latin for Lawyers", units: 2, status: "Elective" },
+  { code: "PHL 105", title: "Introduction to Social and Political Philosophy", units: 2, status: "Compulsory" },
 ];
 
 const FILTERS = ["All", "Compulsory", "Elective"];
