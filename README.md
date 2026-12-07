@@ -2,6 +2,9 @@
 
 A multi-page website for UI LLB’31 freshers: a live countdown to resumption, key dates, a tickable preparation checklist, class links, and fresher advice with legal maxims. Built with HTML, CSS and JavaScript.
 
+## Preview 
+![preview](./preview.png)
+
 ## Pages
 - `index.html`: countdowns, what is happening next, maxim of the moment
 - `calendar.html`: timeline of registration, orientation, course registration and resumption
