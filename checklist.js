@@ -11,7 +11,7 @@ const SECTIONS = [
       { id: "email-activate", text: "Activate your @stu.ui.edu.ng email on Gmail and set up 2-step verification" },
       { id: "lms", text: "Log in to the LMS" },
       { id: "community", text: "Join the UI WhatsApp Community when the invitation reaches you" },
-      { id: "orientation", text: "Attend the virtual orientation on 8 and 9 December" },
+            { id: "orientation", text: "Attend your virtual orientation batch on Zoom (10 or 11 December)" },
       { id: "academic", text: "Join the Freshmen Academic Desk group" },
       { id: "opportunity", text: "Join the Freshmen Opportunity Desk group" },
       { id: "vote", text: "Vote for the class name before 19 December" },
