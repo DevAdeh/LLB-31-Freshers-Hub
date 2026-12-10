@@ -1,9 +1,11 @@
 const NOTICES = [
-  {
+    {
     date: "2026-12-10",
     pinned: true,
-    title: "Committees are still being decided",
-    text: "The class has not yet agreed on committees. Once it does, the committees, their group links and how to join will be posted here.",
+    title: "Virtual orientation: check your batch",
+    text: "Batch 1 is Thursday 10 December at 4 PM. Batches 2 and 3 are Friday 11 December at 3 PM and 4 PM. Check your batch list and attend only your own batch.",
+    link: "steps.html",
+    linkLabel: "See batches and the Zoom link",
   },
   {
     date: "2026-12-10",

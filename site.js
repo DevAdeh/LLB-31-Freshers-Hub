@@ -24,12 +24,14 @@ const SITE = {
       linkLabel: "Open the Fresh Student page",
       link: "https://mis.ui.edu.ng/hallmatric/",
     },
-    {
+        {
       id: "orientation",
-      title: "Virtual orientation",
-      start: "2026-12-08",
-      end: "2026-12-09",
-      text: "Two days online where UI welcomes new students. It is done on the internet, so you do not need to be on campus.",
+      title: "Virtual teaching orientation",
+      start: "2026-12-10",
+      end: "2026-12-11",
+      text: "Orientation for fresh undergraduates is on Zoom, in three batches. Batch 1: Thursday 10 December, 4:00 to 5:00 PM. Batch 2: Friday 11 December, 3:00 to 4:00 PM. Batch 3: Friday 11 December, 4:00 to 5:00 PM. Attend only your own batch. Put your JAMB registration number before your surname when you register.",
+      linkLabel: "Register on Zoom",
+      link: "https://us06web.zoom.us/meeting/register/2tdkctriQR28UHnqWNAl5A",
     },
     {
       id: "lectures",
