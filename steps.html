@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141012">
+  <title>Steps | LLB’31 Freshers Hub</title>
+  <meta name="description" content="Seven steps to get ready for UI online lectures: registration, institutional email, 2-step verification and the LMS.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Steps | LLB’31 Freshers Hub">
+  <meta property="og:description" content="Seven steps to get ready for UI online lectures: registration, institutional email, 2-step verification and the LMS.">
+<meta property="og:image" content="https://llb-31-freshers-hub.vercel.app/og-image.png">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="site-top">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="UI LLB’31 logo" class="logo">
+      <span>LLB’31 Freshers Hub</span>
+    </a>
+  </header>
+  <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="calendar.html">Dates</a>
+      <a href="steps.html" aria-current="page">Steps</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="courses.html">Courses</a>
+      <a href="law-freshers.html">Law Freshers</a>
+      <a href="mindset.html">Mindset</a>
+      <a href="contacts.html">Who to ask</a>
+  </nav>
+</div>
+
+<main class="container">
+<h1 class="page-title">Get ready for online lectures</h1>
+<p class="lead">Online lectures run from 14 December 2026 to 29 January 2027. You do not need to be on campus. Do these seven steps and tick each one off. Your ticks are saved on this phone.</p>
+
+<div class="panel warn">
+  <h3>Do not share your logins</h3>
+  <p>Never send your password, matric number or LMS login to anyone, and no class rep needs your password to help you. Do not post screenshots of your information page in any group.</p>
+</div>
+
+<div class="panel total">
+  <p id="stepsText" class="total-text"></p>
+  <div class="bar"><div class="bar-fill" id="stepsBar"></div></div>
+</div>
+
+<div class="panel">
+  <ul class="checklist" id="stepList"></ul>
+</div>
+
+<div class="hero-actions-left">
+  <a class="btn" data-share-steps href="#">Share these steps on WhatsApp</a>
+  <button type="button" class="btn btn-ghost" id="stepsReset">Clear all ticks</button>
+</div>
+</main>
+
+<footer class="site-footer">
+  <p><a class="share-link" data-share href="#">Share this site on WhatsApp</a></p>
+  <p>Coded by <a href="https://github.com/DevAdeh" target="_blank" rel="noopener">DevAdeh</a> &middot; <span data-year></span></p>
+  <p class="fine">An unofficial class website. Dates and amounts come from class group messages, so always confirm on official UI channels.</p>
+</footer>
+
+<script src="site.js"></script>
+<script src="steps.js"></script>
+</body>
+</html>

@@ -37,47 +37,59 @@ function fillTargetLabels() {
 function renderNextEvent() {
   const box = document.getElementById("nextEvent");
   const now = new Date();
-  const next = SITE.events.find((event) => dayEnd(event.end) >= now);
+  const upcoming = SITE.events
+    .filter((event) => dayEnd(event.end) >= now)
+    .sort((a, b) => dayStart(a.start) - dayStart(b.start))
+    .slice(0, 3);
 
   box.innerHTML = "";
 
-  if (!next) {
+  if (upcoming.length === 0) {
     const done = document.createElement("p");
     done.textContent = "All the main dates have passed. See you in class!";
     box.append(done);
     return;
   }
 
-  const started = dayStart(next.start) <= now;
+  upcoming.forEach((event) => {
+    const item = document.createElement("div");
+    item.className = "next-item";
 
-  const tag = document.createElement("span");
-  tag.className = started ? "tag tag-now" : "tag";
-  tag.textContent = started ? "Happening now" : "Coming up";
+    const started = dayStart(event.start) <= now;
 
-  const title = document.createElement("h3");
-  title.textContent = next.title;
+    const tag = document.createElement("span");
+    tag.className = started ? "tag tag-now" : "tag";
+    tag.textContent = started ? "Happening now" : "Coming up";
 
-  const when = document.createElement("p");
-  when.className = "when";
-  const sameDay = next.start === next.end;
-  when.textContent = sameDay
-    ? formatDate(dayStart(next.start))
-    : `${formatDate(dayStart(next.start))} to ${formatDate(dayStart(next.end))}`;
+    const title = document.createElement("h3");
+    title.textContent = event.title;
 
-  const text = document.createElement("p");
-  text.textContent = next.text;
+    const when = document.createElement("p");
+    when.className = "when";
+    when.textContent =
+      event.start === event.end
+        ? formatDate(dayStart(event.start))
+        : `${formatDate(dayStart(event.start))} to ${formatDate(dayStart(event.end))}`;
 
-  box.append(tag, title, when, text);
+    const text = document.createElement("p");
+    text.textContent = event.text;
 
-  if (next.link) {
-    const link = document.createElement("a");
-    link.className = "btn";
-    link.href = next.link;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = next.linkLabel;
-    box.append(link);
-  }
+    item.append(tag, title, when, text);
+
+    if (event.link) {
+      const link = document.createElement("a");
+      link.className = "btn";
+      link.href = event.link;
+      link.textContent = event.linkLabel;
+      if (event.link.startsWith("http")) {
+        link.target = "_blank";
+        link.rel = "noopener";
+      }
+      item.append(link);
+    }
+
+    box.append(item);
+  });
 }
 
 fillTargetLabels();

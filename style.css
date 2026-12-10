@@ -189,3 +189,15 @@ a { color: var(--red); }
 .share-link { font-weight: 600; }
 .maxim-say { margin: 2px 0 6px; color: var(--ink); font-size: 0.9rem; }
 .fine-note { margin: 0 0 12px; font-size: 0.82rem; color: var(--muted); font-style: italic; }
+.updated { margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); }
+.next-item + .next-item { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.next-item h3 { margin: 8px 0 2px; font-size: 1.05rem; }
+.next-item p { margin: 6px 0; }
+.finalists { margin: 0 0 12px; padding-left: 20px; }
+.finalists li { margin: 2px 0; font-weight: 500; }
+.card p.vote-note { color: var(--red); font-weight: 600; }
+.warn { border-left: 5px solid var(--red); background: #fff3f3; }
+.step-title { display: block; font-weight: 600; }
+.step-text { display: block; margin-top: 2px; color: var(--muted); font-size: 0.92rem; }
+.step-link { margin: 0 0 12px 34px; }
+.hero-actions-left { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }

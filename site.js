@@ -1,4 +1,6 @@
 const SITE = {
+    lastUpdated: "10 December 2026",
+  voteCloses: "2026-12-19",
   targets: {
     resumption: { label: "Physical resumption", date: "2027-02-08" },
     ramadan: { label: "Ramadan (approximate)", date: "2027-02-08" },
@@ -12,14 +14,14 @@ const SITE = {
     github: "https://github.com/DevAdeh",
   },
 
-  events: [
+    events: [
     {
       id: "registration",
-      title: "Online registration opens",
+      title: "Virtual registration",
       start: "2026-12-07",
-      end: "2026-12-07",
-      text: "Log in on the UI Fresh Student Page with your JAMB registration number and surname. Look for your matric number, UI email and LMS login. They may arrive in batches over 24 to 48 hours, so don’t panic. This is not course registration, and you don’t need to travel to Ibadan or pay school fees yet.",
-      linkLabel: "Open the registration page",
+      end: "2026-12-13",
+      text: "Virtual registration started on 7 December. Log in on the UI Fresh Student Information Page with your JAMB registration number and surname to find your matric number, UI email and LMS login. Finish before online lectures begin on 14 December. This is not course registration, and you do not need to come to campus.",
+      linkLabel: "Open the Fresh Student page",
       link: "https://mis.ui.edu.ng/hallmatric/",
     },
     {
@@ -27,7 +29,25 @@ const SITE = {
       title: "Virtual orientation",
       start: "2026-12-08",
       end: "2026-12-09",
-      text: "Two days online where UI welcomes new students. Expect the student portal, UI rules and regulations, your faculty and department structure, and facilities like the library, clinic and hostels. Direct Entry students are included.",
+      text: "Two days online where UI welcomes new students. It is done on the internet, so you do not need to be on campus.",
+    },
+    {
+      id: "lectures",
+      title: "Online lectures",
+      start: "2026-12-14",
+      end: "2027-01-29",
+      text: "Six weeks of online lectures for first year students. Join through the learning management system and check the UI website for the link. Only students cleared by the Admissions Office can join. You are not expected on campus during this period.",
+      linkLabel: "How to get ready",
+      link: "steps.html",
+    },
+    {
+      id: "name-vote",
+      title: "Class name vote closes",
+      start: "2026-12-19",
+      end: "2026-12-19",
+      text: "Last day to vote for our class name. The four finalists are Juris Prime, Culmen Juris, Astra Iuris and Lumen Iustitiae.",
+      linkLabel: "Open the vote form",
+      link: "https://forms.gle/L34xkPfjetBg9n2RA",
     },
     {
       id: "course-reg",
@@ -270,3 +290,50 @@ function buildSaveButtons(event) {
 }
 
 setupShare();
+function addStepsLink() {
+  const nav = document.querySelector(".site-nav");
+  if (!nav || nav.querySelector('a[href="steps.html"]')) {
+    return;
+  }
+  const link = document.createElement("a");
+  link.href = "steps.html";
+  link.textContent = "Steps";
+  const dates = nav.querySelector('a[href="calendar.html"]');
+  if (dates) {
+    dates.after(link);
+  } else {
+    nav.append(link);
+  }
+}
+
+function addLastUpdated() {
+  const main = document.querySelector("main.container");
+  if (!main) {
+    return;
+  }
+  const note = document.createElement("p");
+  note.className = "updated";
+  note.textContent = `Last updated: ${SITE.lastUpdated}`;
+  main.prepend(note);
+}
+
+function setupVoteCountdown() {
+  document.querySelectorAll("[data-vote-countdown]").forEach((el) => {
+    const now = new Date();
+    const date = formatDate(dayStart(SITE.voteCloses));
+
+    if (now > dayEnd(SITE.voteCloses)) {
+      el.textContent = "The vote has closed.";
+    } else if (now >= dayStart(SITE.voteCloses)) {
+      el.textContent = `Closes today, ${date}.`;
+    } else {
+      const days = Math.ceil((dayStart(SITE.voteCloses) - now) / 86400000);
+      const left = days === 1 ? "1 day left" : `${days} days left`;
+      el.textContent = `Closes ${date} · ${left}`;
+    }
+  });
+}
+
+addStepsLink();
+addLastUpdated();
+setupVoteCountdown();

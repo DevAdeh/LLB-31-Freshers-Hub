@@ -1,21 +1,35 @@
 const NOTICES = [
   {
-    date: "2026-12-07",
+    date: "2026-12-10",
     pinned: true,
     title: "Committees are still being decided",
     text: "The class has not yet agreed on committees. Once it does, the committees, their group links and how to join will be posted here.",
   },
   {
-    date: "2026-12-07",
-    title: "Interim class reps",
-    text: "Teejay is the interim class representative and Adeh is the interim assistant class representative. See how to reach them on the Who to ask page.",
-    link: "contacts.html",
-    linkLabel: "Who to ask",
+    date: "2026-12-10",
+    title: "Online lectures start on 14 December",
+    text: "Lectures run for six weeks, until 29 January 2027, and you do not need to be on campus. Finish your steps before the first lecture.",
+    link: "steps.html",
+    linkLabel: "See the steps",
   },
   {
-    date: "2026-12-07",
-    title: "Welcome to the Freshers Hub",
-    text: "Use the checklist to track your documents, and the Dates page to see what is coming next.",
+    date: "2026-12-10",
+    title: "Class name vote closes on 19 December",
+    text: "Choose between Juris Prime, Culmen Juris, Astra Iuris and Lumen Iustitiae. One vote per person.",
+    link: "law-freshers.html",
+    linkLabel: "Open the vote",
+  },
+  {
+    date: "2026-12-10",
+    title: "Academic sessions on weekends",
+    text: "Saturdays and Sundays, 9:00 to 10:00 PM, on WhatsApp or Google Meet. The details will be shared in the academic group.",
+    link: "law-freshers.html",
+    linkLabel: "Join the Academic Desk",
+  },
+  {
+    date: "2026-12-10",
+    title: "Keep your logins private",
+    text: "Do not share your password, matric number or LMS login, and do not post screenshots of your information page.",
   },
 ];
 

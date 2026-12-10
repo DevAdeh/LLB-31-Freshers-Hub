@@ -1,17 +1,20 @@
 const STORAGE_KEY = "llb31-checklist";
 
 const SECTIONS = [
-  {
+    {
     id: "now",
     title: "Do this now",
-    note: "These are the steps open right now.",
+    note: "These are the steps open right now. The Steps page explains how to do the first five.",
     items: [
-      { id: "login", text: "Log in on the UI Fresh Student Page with your JAMB registration number and surname" },
-      { id: "matric", text: "Check for your matric number, UI email and LMS login (it can take 24 to 48 hours)" },
+      { id: "virtual-reg", text: "Complete your virtual registration (it started on 7 December)" },
+      { id: "login", text: "Open the Fresh Student Information Page and find your matric number, UI email and LMS login" },
+      { id: "email-activate", text: "Activate your @stu.ui.edu.ng email on Gmail and set up 2-step verification" },
+      { id: "lms", text: "Log in to the LMS" },
+      { id: "community", text: "Join the UI WhatsApp Community when the invitation reaches you" },
       { id: "orientation", text: "Attend the virtual orientation on 8 and 9 December" },
       { id: "academic", text: "Join the Freshmen Academic Desk group" },
       { id: "opportunity", text: "Join the Freshmen Opportunity Desk group" },
-      { id: "vote", text: "Vote for the class name on the Law freshers form" },
+      { id: "vote", text: "Vote for the class name before 19 December" },
     ],
   },
   {
