@@ -15,6 +15,7 @@ const SECTIONS = [
       { id: "academic", text: "Join the Freshmen Academic Desk group" },
       { id: "opportunity", text: "Join the Freshmen Opportunity Desk group" },
       { id: "vote", text: "Vote for the class name before 19 December" },
+            { id: "archive", text: "Join the LL.B ’31 Academic Archive on Telegram for study materials" },
     ],
   },
   {

@@ -26,10 +26,12 @@ const NOTICES = [
     link: "law-freshers.html",
     linkLabel: "Join the Academic Desk",
   },
-  {
+    {
     date: "2026-12-10",
-    title: "Keep your logins private",
-    text: "Do not share your password, matric number or LMS login, and do not post screenshots of your information page.",
+    title: "Study materials on Telegram",
+    text: "Textbooks, slides and notes are shared in the LL.B ’31 Academic Archive group.",
+    link: "law-freshers.html",
+    linkLabel: "Join the group",
   },
 ];
 
