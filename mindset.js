@@ -35,6 +35,34 @@ const TIPS = [
     title: "Be money-smart",
     text: "Budget for dues early. Pay only through official channels, keep your receipts, and be careful of anyone who asks for your portal password.",
   },
+  {
+    title: "Take online classes seriously",
+    text: "Most students relax during online classes, but the few hours you give them will help you a lot. Some lecturers will not teach it all again on campus, or will go less deeply because they already taught you online.",
+  },
+  {
+    title: "Not every course is taught online",
+    text: "Some courses may not be taught during the six weeks. You will start those fresh when you resume on campus, so do not be surprised.",
+  },
+  {
+    title: "Live on the LMS first",
+    text: "The LMS portal is the main way lecturers reach you. Class links and assignments are sent there. A Telegram group may help, but the LMS comes first, so get familiar with it.",
+  },
+  {
+    title: "Do every assignment",
+    text: "You never know which lecturer will ask for which assignment later. Do it and submit it, so you are not rushing under pressure when we resume.",
+  },
+  {
+    title: "Join classes early",
+    text: "A lecturer can set a limit on how many students enter a class. If you join late, it may say capacity full and you will miss the class.",
+  },
+  {
+    title: "Respect your lecturers online",
+    text: "Keep your mic muted and only unmute when you are given permission or asked to. Do not type your matric number or random messages in the chat by mistake.",
+  },
+  {
+    title: "Use official sources",
+    text: "Make the UI website your browser homepage and read the official platforms. Do not wait for someone to tell you what to do next.",
+  },
 ];
 
 function renderTips() {

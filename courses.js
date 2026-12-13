@@ -1,6 +1,6 @@
 const COURSE_INFO = {
   session: "2025/2026",
-  note: "These are the seven first semester courses our class is focusing on, taken from a 2025/2026 course registration sheet. Confirm everything when course registration opens.",
+  note: "These are the eight first semester courses our class is focusing on. Confirm everything on the LMS and official UI notices.",
   resource: {
     title: "100L First Semester Focused Reading Pack",
     text: "A shared Google Drive folder with reading material for the first semester.",
@@ -13,10 +13,23 @@ const COURSES = [
   { code: "PUL 101", title: "Legal Methods I", units: 4, status: "Compulsory" },
   { code: "GST 111", title: "Communication in English I", units: 2, status: "Compulsory" },
   { code: "GST 112", title: "Nigerian Peoples and Culture", units: 2, status: "Compulsory" },
-  { code: "POS 103", title: "Organisation of Government", units: 2, status: "Compulsory" },
+  {
+    code: "POS 103",
+    title: "Organisation of Government",
+    units: 2,
+    status: "Compulsory",
+    note: "Virtual classes hold every Monday, 12:00 to 1:00 PM, starting 21 December.",
+  },
+  {
+    code: "PHL 105",
+    title: "Introduction to Political Philosophy",
+    units: 2,
+    status: "Compulsory",
+    note: "Virtual classes start on 20 December. Enrol on the LMS.",
+    link: { href: "https://lms.ui.edu.ng/course/view.php?id=242", label: "Enrol on the LMS" },
+  },
   { code: "PSY 101", title: "Introduction to Psychology", units: 2, status: "Elective" },
   { code: "CLL 103", title: "Introduction to Latin for Lawyers", units: 2, status: "Elective" },
-  { code: "PHL 105", title: "Introduction to Social and Political Philosophy", units: 2, status: "Compulsory" },
 ];
 
 const FILTERS = ["All", "Compulsory", "Elective"];
@@ -72,6 +85,24 @@ function renderCourses() {
 
     meta.append(status, unit);
     row.append(code, title, meta);
+
+    if (course.note) {
+      const note = document.createElement("span");
+      note.className = "course-note";
+      note.textContent = course.note;
+      row.append(note);
+    }
+
+    if (course.link) {
+      const link = document.createElement("a");
+      link.className = "btn course-link";
+      link.href = course.link.href;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = course.link.label;
+      row.append(link);
+    }
+
     list.append(row);
   });
 

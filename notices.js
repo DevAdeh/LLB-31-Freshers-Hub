@@ -1,18 +1,28 @@
 const NOTICES = [
-    {
-    date: "2026-12-10",
-    pinned: true,
-    title: "Virtual orientation: check your batch",
-    text: "Batch 1 is Thursday 10 December at 4 PM. Batches 2 and 3 are Friday 11 December at 3 PM and 4 PM. Check your batch list and attend only your own batch.",
-    link: "steps.html",
-    linkLabel: "See batches and the Zoom link",
-  },
   {
     date: "2026-12-10",
-    title: "Online lectures start on 14 December",
-    text: "Lectures run for six weeks, until 29 January 2027, and you do not need to be on campus. Finish your steps before the first lecture.",
-    link: "steps.html",
-    linkLabel: "See the steps",
+    pinned: true,
+    title: "Committees are still being decided",
+    text: "The class has not yet agreed on committees. Once it does, the committees, their group links and how to join will be posted here.",
+  },
+  {
+    date: "2026-12-13",
+    title: "Enrol for PHL 105 on the LMS",
+    text: "The course is called Introduction to Political Philosophy on the portal. Enrol with the link on the Courses page. Virtual classes start on 20 December.",
+    link: "courses.html",
+    linkLabel: "Open the Courses page",
+  },
+  {
+    date: "2026-12-13",
+    title: "Check the group and the announcements daily",
+    text: "Teejay and Adeh will pass on important information in the group and the LMS announcement sections. Check both often, because a missed assignment can cost you marks.",
+  },
+  {
+    date: "2026-12-13",
+    title: "Opportunity Desk has a new group",
+    text: "The old WhatsApp group was suspended. Join the new group for training sessions on opportunities.",
+    link: "law-freshers.html",
+    linkLabel: "Join the group",
   },
   {
     date: "2026-12-10",
@@ -20,20 +30,6 @@ const NOTICES = [
     text: "Choose between Juris Prime, Culmen Juris, Astra Iuris and Lumen Iustitiae. One vote per person.",
     link: "law-freshers.html",
     linkLabel: "Open the vote",
-  },
-  {
-    date: "2026-12-10",
-    title: "Academic sessions on weekends",
-    text: "Saturdays and Sundays, 9:00 to 10:00 PM, on WhatsApp or Google Meet. The details will be shared in the academic group.",
-    link: "law-freshers.html",
-    linkLabel: "Join the Academic Desk",
-  },
-    {
-    date: "2026-12-10",
-    title: "Study materials on Telegram",
-    text: "Textbooks, slides and notes are shared in the LL.B ’31 Academic Archive group.",
-    link: "law-freshers.html",
-    linkLabel: "Join the group",
   },
 ];
 

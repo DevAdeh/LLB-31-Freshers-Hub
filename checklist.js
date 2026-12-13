@@ -1,7 +1,7 @@
 const STORAGE_KEY = "llb31-checklist";
 
 const SECTIONS = [
-    {
+  {
     id: "now",
     title: "Do this now",
     note: "These are the steps open right now. The Steps page explains how to do the first five.",
@@ -11,11 +11,11 @@ const SECTIONS = [
       { id: "email-activate", text: "Activate your @stu.ui.edu.ng email on Gmail and set up 2-step verification" },
       { id: "lms", text: "Log in to the LMS" },
       { id: "community", text: "Join the UI WhatsApp Community when the invitation reaches you" },
-            { id: "orientation", text: "Attend your virtual orientation batch on Zoom (10 or 11 December)" },
+      { id: "phl105", text: "Enrol for PHL 105 (Introduction to Political Philosophy) on the LMS" },
       { id: "academic", text: "Join the Freshmen Academic Desk group" },
       { id: "opportunity", text: "Join the Freshmen Opportunity Desk group" },
+      { id: "archive", text: "Join the LL.B ’31 Academic Archive on Telegram for study materials" },
       { id: "vote", text: "Vote for the class name before 19 December" },
-            { id: "archive", text: "Join the LL.B ’31 Academic Archive on Telegram for study materials" },
     ],
   },
   {
