@@ -1,6 +1,7 @@
 const SITE = {
-    lastUpdated: "10 December 2026",
+  lastUpdated: "13 December 2026",
   voteCloses: "2026-12-19",
+
   targets: {
     resumption: { label: "Physical resumption", date: "2027-02-08" },
     ramadan: { label: "Ramadan (approximate)", date: "2027-02-08" },
@@ -14,7 +15,7 @@ const SITE = {
     github: "https://github.com/DevAdeh",
   },
 
-    events: [
+  events: [
     {
       id: "registration",
       title: "Virtual registration",
@@ -24,14 +25,14 @@ const SITE = {
       linkLabel: "Open the Fresh Student page",
       link: "https://mis.ui.edu.ng/hallmatric/",
     },
-        {
+    {
       id: "orientation",
-      title: "Virtual teaching orientation",
+      title: "Virtual orientation",
       start: "2026-12-10",
       end: "2026-12-11",
-      text: "Orientation for fresh undergraduates is on Zoom, in three batches. Batch 1: Thursday 10 December, 4:00 to 5:00 PM. Batch 2: Friday 11 December, 3:00 to 4:00 PM. Batch 3: Friday 11 December, 4:00 to 5:00 PM. Attend only your own batch. Put your JAMB registration number before your surname when you register.",
-      linkLabel: "Register on Zoom",
-      link: "https://us06web.zoom.us/meeting/register/2tdkctriQR28UHnqWNAl5A",
+      text: "UI held the virtual orientation for fresh undergraduates on 10 and 11 December. A summary of what was said is on the Steps page.",
+      linkLabel: "Read the summary",
+      link: "steps.html",
     },
     {
       id: "lectures",
@@ -50,6 +51,22 @@ const SITE = {
       text: "Last day to vote for our class name. The four finalists are Juris Prime, Culmen Juris, Astra Iuris and Lumen Iustitiae.",
       linkLabel: "Open the vote form",
       link: "https://forms.gle/L34xkPfjetBg9n2RA",
+    },
+    {
+      id: "phl105",
+      title: "PHL 105 virtual classes start",
+      start: "2026-12-20",
+      end: "2026-12-20",
+      text: "Introduction to Political Philosophy (PHL 105) starts its virtual classes. Enrol on the LMS before this date.",
+      linkLabel: "Enrol on the LMS",
+      link: "https://lms.ui.edu.ng/course/view.php?id=242",
+    },
+    {
+      id: "pos103",
+      title: "POS 103 classes start",
+      start: "2026-12-21",
+      end: "2026-12-21",
+      text: "Virtual classes for Organisation of Government (POS 103) hold every Monday, 12:00 to 1:00 PM, starting 21 December.",
     },
     {
       id: "course-reg",
@@ -139,6 +156,90 @@ const SITE = {
       say: "FEE-at jus-TISH-ee-uh ROO-at SY-lum",
       meaning: "Let justice be done though the heavens fall.",
       joke: "Let the assignment be submitted though the network fails.",
+    },
+    {
+      latin: "Nullum crimen sine lege",
+      say: "NUL-um KRY-men SY-nee LEE-jee",
+      meaning: "There is no crime without a law that says so.",
+      joke: "No rule on the notice board, no punishment for sleeping in.",
+    },
+    {
+      latin: "Dura lex, sed lex",
+      say: "DYOOR-uh leks, sed leks",
+      meaning: "The law is harsh, but it is the law.",
+      joke: "The deadline is harsh, but it is the deadline.",
+    },
+    {
+      latin: "Ex turpi causa non oritur actio",
+      say: "eks TUR-py KAW-zuh non oh-RY-ter AK-shee-oh",
+      meaning: "No legal claim can arise from a wrongful act.",
+      joke: "You cannot sue anyone over a plan to copy their assignment.",
+    },
+    {
+      latin: "Qui facit per alium facit per se",
+      say: "kwy FAY-sit per AL-ee-um FAY-sit per say",
+      meaning: "He who acts through another acts himself.",
+      joke: "Sending your friend to submit it for you is still you submitting it.",
+    },
+    {
+      latin: "Expressio unius est exclusio alterius",
+      say: "ex-PRESH-ee-oh oo-NY-us est ex-KLOO-zee-oh al-TEER-ee-us",
+      meaning: "To name one thing is to leave out the others.",
+      joke: "The notice said bring your ID. It did not say bring snacks. Snacks are excluded.",
+    },
+    {
+      latin: "Ejusdem generis",
+      say: "ay-OOS-dem JEN-er-is",
+      meaning: "Of the same kind. General words take their meaning from the specific words before them.",
+      joke: "“Books, pens and other items” does not include your roommate’s charger.",
+    },
+    {
+      latin: "Lex specialis derogat legi generali",
+      say: "leks spesh-ee-AY-lis DER-oh-gat LEE-jy jen-er-AY-lee",
+      meaning: "A specific law overrides a general one.",
+      joke: "The lecturer’s instruction beats the group chat’s opinion.",
+    },
+    {
+      latin: "Caveat emptor",
+      say: "KAV-ee-at EMP-tor",
+      meaning: "Let the buyer beware.",
+      joke: "Check the file before you pay for any “complete notes” bundle.",
+    },
+    {
+      latin: "Bona fide",
+      say: "BOH-nuh FY-dee",
+      meaning: "In good faith.",
+      joke: "A bona fide excuse is not “my data finished”.",
+    },
+    {
+      latin: "Ratio decidendi",
+      say: "RAY-shee-oh dess-ih-DEN-dy",
+      meaning: "The reason for the decision. It is the part of a judgment that binds later cases.",
+      joke: "When you read a case, hunt for the ratio first and the drama second.",
+    },
+    {
+      latin: "Obiter dictum",
+      say: "OB-ih-ter DIK-tum",
+      meaning: "Something said in passing by a judge. It does not bind later cases.",
+      joke: "Your friend’s gist about the exam is obiter. It is not binding.",
+    },
+    {
+      latin: "Prima facie",
+      say: "PRY-muh FAY-shee",
+      meaning: "At first sight, on the face of it.",
+      joke: "Prima facie, you understood the lecture. Then the test came.",
+    },
+    {
+      latin: "Locus standi",
+      say: "LOH-kus STAN-dy",
+      meaning: "The right to bring a case before a court.",
+      joke: "You have no locus standi to complain about a class you did not attend.",
+    },
+    {
+      latin: "Delegatus non potest delegare",
+      say: "del-eh-GAY-tus non POT-est del-eh-GAH-ree",
+      meaning: "One who has been given a duty cannot pass it on to someone else.",
+      joke: "If the class rep gave you the task, you cannot hand it to your friend.",
     },
   ],
 };
@@ -292,6 +393,7 @@ function buildSaveButtons(event) {
 }
 
 setupShare();
+
 function addStepsLink() {
   const nav = document.querySelector(".site-nav");
   if (!nav || nav.querySelector('a[href="steps.html"]')) {
