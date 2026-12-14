@@ -57,16 +57,9 @@ const SITE = {
       title: "PHL 105 virtual classes start",
       start: "2026-12-20",
       end: "2026-12-20",
-      text: "Introduction to Political Philosophy (PHL 105) starts its virtual classes. Enrol on the LMS before this date.",
+      text: "Introduction to Political Philosophy (PHL 105) classes hold every Monday, 12:00 to 1:00 PM on Zoom. Enrol on the LMS before the first class.",
       linkLabel: "Enrol on the LMS",
       link: "https://lms.ui.edu.ng/course/view.php?id=242",
-    },
-    {
-      id: "pos103",
-      title: "POS 103 classes start",
-      start: "2026-12-21",
-      end: "2026-12-21",
-      text: "Virtual classes for Organisation of Government (POS 103) hold every Monday, 12:00 to 1:00 PM, starting 21 December.",
     },
     {
       id: "course-reg",
