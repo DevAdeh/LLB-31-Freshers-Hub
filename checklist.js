@@ -12,7 +12,7 @@ const SECTIONS = [
       { id: "lms", text: "Log in to the LMS" },
       { id: "community", text: "Join the UI WhatsApp Community when the invitation reaches you" },
       { id: "phl105", text: "Enrol for PHL 105 (Introduction to Political Philosophy) on the LMS" },
-      { id: "academic", text: "Join the Freshmen Academic Desk group" },
+      { id: "academic", text: "Join the Academic Discussion Group (meeting links for academic sessions)" },
       { id: "opportunity", text: "Join the Freshmen Opportunity Desk group" },
       { id: "archive", text: "Join the LL.B ’31 Academic Archive on Telegram for study materials" },
       { id: "vote", text: "Vote for the class name before 19 December" },
