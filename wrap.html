@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141012">
+  <title>Class wrap | LLB’31 Freshers Hub</title>
+  <meta name="description" content="The UI LLB’31 discussion group in numbers, from 30 September to 16 December 2026, courtesy Zainabs.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Class wrap | LLB’31 Freshers Hub">
+  <meta property="og:description" content="The UI LLB’31 discussion group in numbers, from 30 September to 16 December 2026, courtesy Zainabs.">
+  <meta property="og:image" content="https://llb-31-freshers-hub.vercel.app/og-image.png">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="update.css">
+</head>
+<body>
+<div class="site-top">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="UI LLB’31 logo" class="logo">
+      <span>LLB’31 Freshers Hub</span>
+    </a>
+  </header>
+  <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="steps.html">Steps</a>
+      <a href="online.html">Online</a>
+      <a href="calendar.html">Dates</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="courses.html">Courses</a>
+      <a href="law-freshers.html">Law Freshers</a>
+      <a href="mindset.html">Mindset</a>
+      <a href="contacts.html">Who to ask</a>
+  </nav>
+</div>
+
+<main class="container">
+<h1 class="page-title">Class wrap</h1>
+<p class="lead">Our discussion group in numbers, from 30 September to 16 December 2026. The wrap was made by Zainabs.</p>
+
+<div class="stat-grid" id="statGrid"></div>
+
+<section class="section">
+  <h2>Messages by weekday</h2>
+  <div class="panel" id="weekdayBars"></div>
+</section>
+
+<section class="section">
+  <h2>The story, month by month</h2>
+  <div class="grid" id="monthList"></div>
+  <p class="more muted">😂 was the top emoji in every single month.</p>
+</section>
+
+<section class="section">
+  <h2>Biggest days</h2>
+  <div class="panel"><ul class="day-list" id="dayList"></ul></div>
+</section>
+
+<section class="section">
+  <h2>What the group talks about</h2>
+  <div class="panel">
+    <div id="themeBars"></div>
+    <p class="muted">Messages touching each theme, out of about 17.8k text messages.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Slang of the semester</h2>
+  <div class="panel" id="slangBars"></div>
+</section>
+
+<section class="section">
+  <h2>Phrases on repeat</h2>
+  <div class="panel" id="phraseBars"></div>
+</section>
+
+<section class="section">
+  <h2>Emoji of the semester</h2>
+  <div class="emoji-row" id="emojiRow"></div>
+</section>
+
+<section class="section">
+  <h2>Words of the semester</h2>
+  <div class="chip-row" id="wordRow"></div>
+</section>
+
+<section class="section">
+  <div class="panel notice">
+    <p>Personal awards and rankings are left out on purpose, because this website is public. Anyone who is happy to be featured can tell the reps.</p>
+  </div>
+</section>
+
+<div class="card-actions">
+  <a class="btn" data-share data-share-page data-share-text="UI LLB’31 class wrap: our group chat in numbers, made by Zainabs." href="#">Share the class wrap</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <p><a class="share-link" data-share href="#">Share this site on WhatsApp</a></p>
+  <p>Coded by <a href="https://github.com/DevAdeh" target="_blank" rel="noopener">DevAdeh</a> &middot; <span data-year></span></p>
+  <p class="fine">An unofficial class website. Dates and amounts come from class group messages, so always confirm on official UI channels.</p>
+</footer>
+
+<script src="site.js"></script>
+<script src="wrap.js"></script>
+</body>
+</html>
