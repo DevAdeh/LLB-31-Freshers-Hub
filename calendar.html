@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#141012">
   <title>Key dates | LLB’31 Freshers Hub</title>
-  <meta name="description" content="Registration, virtual orientation, course registration and resumption dates for UI LLB’31 freshers.">
+  <meta name="description" content="Registration, online lectures, class deadlines and resumption dates for UI LLB’31 freshers.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Key dates | LLB’31 Freshers Hub">
-  <meta property="og:description" content="Registration, virtual orientation, course registration and resumption dates for UI LLB’31 freshers.">
-<meta property="og:image" content="https://llb-31-freshers-hub.vercel.app/og-image.png">
+  <meta property="og:description" content="Registration, online lectures, class deadlines and resumption dates for UI LLB’31 freshers.">
+  <meta property="og:image" content="https://llb-31-freshers-hub.vercel.app/og-image.png">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="update.css">
 </head>
 <body>
 <div class="site-top">
@@ -27,6 +28,8 @@
   </header>
   <nav class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
+      <a href="steps.html">Steps</a>
+      <a href="online.html">Online</a>
       <a href="calendar.html" aria-current="page">Dates</a>
       <a href="checklist.html">Checklist</a>
       <a href="courses.html">Courses</a>
@@ -40,7 +43,15 @@
 <h1 class="page-title">Key dates</h1>
 <p class="lead">Everything in order, from today until resumption. The status updates itself every time you open the page.</p>
 <ol class="timeline" id="timeline"></ol>
-<p class="muted">Dates come from class group messages. Always confirm on official UI notices.</p>
+<details class="done-box" id="doneBox">
+  <summary>Done already</summary>
+  <ol class="timeline" id="doneList"></ol>
+</details>
+<div class="panel">
+  <h3>Academic sessions</h3>
+  <p><strong>Saturdays and Sundays, 9:00 to 10:00 PM</strong>, on WhatsApp or Google Meet. The meeting links will be dropped in the Academic Discussion Group.</p>
+</div>
+<p class="muted">Dates come from class group messages and UI notices. Always confirm on official UI channels.</p>
 </main>
 
 <footer class="site-footer">

@@ -37,10 +37,7 @@ function fillTargetLabels() {
 function renderNextEvent() {
   const box = document.getElementById("nextEvent");
   const now = new Date();
-  const upcoming = SITE.events
-    .filter((event) => dayEnd(event.end) >= now)
-    .sort((a, b) => dayStart(a.start) - dayStart(b.start))
-    .slice(0, 3);
+  const upcoming = SITE.events.filter((event) => dayEnd(event.end) >= now).slice(0, 3);
 
   box.innerHTML = "";
 
@@ -51,37 +48,37 @@ function renderNextEvent() {
     return;
   }
 
-  upcoming.forEach((event) => {
+  upcoming.forEach((next) => {
     const item = document.createElement("div");
     item.className = "next-item";
 
-    const started = dayStart(event.start) <= now;
+    const started = dayStart(next.start) <= now;
 
     const tag = document.createElement("span");
     tag.className = started ? "tag tag-now" : "tag";
     tag.textContent = started ? "Happening now" : "Coming up";
 
     const title = document.createElement("h3");
-    title.textContent = event.title;
+    title.textContent = next.title;
 
     const when = document.createElement("p");
     when.className = "when";
     when.textContent =
-      event.start === event.end
-        ? formatDate(dayStart(event.start))
-        : `${formatDate(dayStart(event.start))} to ${formatDate(dayStart(event.end))}`;
+      next.start === next.end
+        ? formatDate(dayStart(next.start))
+        : `${formatDate(dayStart(next.start))} to ${formatDate(dayStart(next.end))}`;
 
     const text = document.createElement("p");
-    text.textContent = event.text;
+    text.textContent = next.text;
 
     item.append(tag, title, when, text);
 
-    if (event.link) {
+    if (next.link) {
       const link = document.createElement("a");
       link.className = "btn";
-      link.href = event.link;
-      link.textContent = event.linkLabel;
-      if (event.link.startsWith("http")) {
+      link.href = next.link;
+      link.textContent = next.linkLabel;
+      if (next.link.startsWith("http")) {
         link.target = "_blank";
         link.rel = "noopener";
       }

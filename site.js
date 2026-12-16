@@ -1,10 +1,8 @@
 const SITE = {
-  lastUpdated: "13 December 2026",
-  voteCloses: "2026-12-19",
-
   targets: {
     resumption: { label: "Physical resumption", date: "2027-02-08" },
     ramadan: { label: "Ramadan (approximate)", date: "2027-02-08" },
+    primus: { label: "Primus’s birthday", date: "2027-02-08" },
   },
 
   links: {
@@ -15,51 +13,70 @@ const SITE = {
     github: "https://github.com/DevAdeh",
   },
 
+  lastUpdated: "2026-12-16",
+  vote: { closes: "2026-12-19" },
+
   events: [
     {
       id: "registration",
       title: "Virtual registration",
       start: "2026-12-07",
-      end: "2026-12-13",
-      text: "Virtual registration started on 7 December. Log in on the UI Fresh Student Information Page with your JAMB registration number and surname to find your matric number, UI email and LMS login. Finish before online lectures begin on 14 December. This is not course registration, and you do not need to come to campus.",
-      linkLabel: "Open the Fresh Student page",
+      end: "2026-12-07",
+      text: "Virtual registration for new students started on 7 December 2026. Log in on the UI Fresh Student Page with your JAMB registration number and surname to find your matric number, institutional email and LMS login.",
+      linkLabel: "Open the registration page",
       link: "https://mis.ui.edu.ng/hallmatric/",
     },
     {
       id: "orientation",
       title: "Virtual orientation",
-      start: "2026-12-10",
-      end: "2026-12-11",
-      text: "UI held the virtual orientation for fresh undergraduates on 10 and 11 December. A summary of what was said is on the Steps page.",
+      start: "2026-12-08",
+      end: "2026-12-09",
+      text: "Two days online where UI welcomed new students and explained how the university and the LMS work. Direct Entry students were included.",
       linkLabel: "Read the summary",
-      link: "steps.html",
+      link: "online.html#orientation",
     },
     {
       id: "lectures",
       title: "Online lectures",
       start: "2026-12-14",
       end: "2027-01-29",
-      text: "Six weeks of online lectures for first year students. Join through the learning management system and check the UI website for the link. Only students cleared by the Admissions Office can join. You are not expected on campus during this period.",
-      linkLabel: "How to get ready",
-      link: "steps.html",
+      text: "Six weeks of online lectures for first year students, from Monday 14 December 2026 to Friday 29 January 2027, on the learning management system. You are not expected to be physically on campus during this period.",
+      linkLabel: "Read the online classes guide",
+      link: "online.html",
     },
     {
-      id: "name-vote",
+      id: "pos103-conf",
+      title: "POS 103 video conference",
+      start: "2026-12-17",
+      end: "2026-12-17",
+      text: "The POS 103 section on the LMS announces a video conference from 9:00 to 10:00 AM. Register with the link first, then join on time.",
+      linkLabel: "Register for the conference",
+      link: "https://us06web.zoom.us/meeting/register/JpveAcqpRsW46WYMv0LqHA",
+    },
+    {
+      id: "vote",
       title: "Class name vote closes",
       start: "2026-12-19",
       end: "2026-12-19",
-      text: "Last day to vote for our class name. The four finalists are Juris Prime, Culmen Juris, Astra Iuris and Lumen Iustitiae.",
+      text: "The final vote for our class name closes on 19 December 2026. The finalists are Juris Prime, Culmen Juris, Astra Iuris and Lumen Iustitiae.",
       linkLabel: "Open the vote form",
       link: "https://forms.gle/L34xkPfjetBg9n2RA",
     },
     {
       id: "phl105",
-      title: "PHL 105 virtual classes start",
+      title: "PHL 105 virtual classes begin",
       start: "2026-12-20",
       end: "2026-12-20",
-      text: "Introduction to Political Philosophy (PHL 105) classes hold every Monday, 12:00 to 1:00 PM on Zoom. Enrol on the LMS before the first class.",
+      text: "Virtual classes for PHL 105, Introduction to Political Philosophy, start on Sunday 20 December 2026. Enrol for the correct course on the LMS first.",
       linkLabel: "Enrol on the LMS",
       link: "https://lms.ui.edu.ng/course/view.php?id=242",
+    },
+    {
+      id: "pos103",
+      title: "POS 103 classes begin",
+      start: "2026-12-21",
+      end: "2026-12-21",
+      text: "POS 103 classes hold every Monday from 12:00 to 1:00 PM, starting on 21 December 2026.",
     },
     {
       id: "course-reg",
@@ -151,88 +168,100 @@ const SITE = {
       joke: "Let the assignment be submitted though the network fails.",
     },
     {
-      latin: "Nullum crimen sine lege",
-      say: "NUL-um KRY-men SY-nee LEE-jee",
-      meaning: "There is no crime without a law that says so.",
-      joke: "No rule on the notice board, no punishment for sleeping in.",
+      latin: "Ei incumbit probatio qui dicit, non qui negat",
+      say: "ay-ee in-KUM-bit pro-BAY-shee-oh kwee DEE-sit, non kwee NEH-gat",
+      meaning: "He who asserts must prove, not he who denies.",
+      joke: "Saying “I read it all” is an assertion. Prove it in the exam.",
     },
     {
-      latin: "Dura lex, sed lex",
-      say: "DYOOR-uh leks, sed leks",
-      meaning: "The law is harsh, but it is the law.",
-      joke: "The deadline is harsh, but it is the deadline.",
-    },
-    {
-      latin: "Ex turpi causa non oritur actio",
-      say: "eks TUR-py KAW-zuh non oh-RY-ter AK-shee-oh",
-      meaning: "No legal claim can arise from a wrongful act.",
-      joke: "You cannot sue anyone over a plan to copy their assignment.",
+      latin: "Lex non cogit ad impossibilia",
+      say: "leks non KOH-jit ad im-pos-ih-BIL-ee-uh",
+      meaning: "The law does not compel the impossible.",
+      joke: "Four textbooks in one night is impossible. Sadly, the deadline did not read this maxim.",
     },
     {
       latin: "Qui facit per alium facit per se",
-      say: "kwy FAY-sit per AL-ee-um FAY-sit per say",
+      say: "kwee FAY-sit per AL-ee-um FAY-sit per say",
       meaning: "He who acts through another acts himself.",
-      joke: "Sending your friend to submit it for you is still you submitting it.",
-    },
-    {
-      latin: "Expressio unius est exclusio alterius",
-      say: "ex-PRESH-ee-oh oo-NY-us est ex-KLOO-zee-oh al-TEER-ee-us",
-      meaning: "To name one thing is to leave out the others.",
-      joke: "The notice said bring your ID. It did not say bring snacks. Snacks are excluded.",
-    },
-    {
-      latin: "Ejusdem generis",
-      say: "ay-OOS-dem JEN-er-is",
-      meaning: "Of the same kind. General words take their meaning from the specific words before them.",
-      joke: "“Books, pens and other items” does not include your roommate’s charger.",
-    },
-    {
-      latin: "Lex specialis derogat legi generali",
-      say: "leks spesh-ee-AY-lis DER-oh-gat LEE-jy jen-er-AY-lee",
-      meaning: "A specific law overrides a general one.",
-      joke: "The lecturer’s instruction beats the group chat’s opinion.",
+      joke: "Asking a friend to answer “present” for you is still you doing it.",
     },
     {
       latin: "Caveat emptor",
       say: "KAV-ee-at EMP-tor",
       meaning: "Let the buyer beware.",
-      joke: "Check the file before you pay for any “complete notes” bundle.",
+      joke: "Check the details before you pay a stranger for an “original” textbook.",
     },
     {
-      latin: "Bona fide",
-      say: "BOH-nuh FY-dee",
-      meaning: "In good faith.",
-      joke: "A bona fide excuse is not “my data finished”.",
+      latin: "De minimis non curat lex",
+      say: "day MIN-ih-miss non KYOOR-at leks",
+      meaning: "The law does not concern itself with trifles.",
+      joke: "A small typo in the group chat is a trifle. In your assignment, it may not be.",
     },
     {
-      latin: "Ratio decidendi",
-      say: "RAY-shee-oh dess-ih-DEN-dy",
-      meaning: "The reason for the decision. It is the part of a judgment that binds later cases.",
-      joke: "When you read a case, hunt for the ratio first and the drama second.",
+      latin: "Lex posterior derogat priori",
+      say: "leks pos-TEER-ee-or DEH-roh-gat PRY-or-eye",
+      meaning: "A later law overrides an earlier one.",
+      joke: "The newest group link replaces the old one. Always check which is current.",
     },
     {
-      latin: "Obiter dictum",
-      say: "OB-ih-ter DIK-tum",
-      meaning: "Something said in passing by a judge. It does not bind later cases.",
-      joke: "Your friend’s gist about the exam is obiter. It is not binding.",
+      latin: "Expressio unius est exclusio alterius",
+      say: "eks-PRESS-ee-oh oo-NEE-us est eks-KLOO-zee-oh al-TEER-ee-us",
+      meaning: "To express one thing is to exclude the others.",
+      joke: "If the lecturer says “bring a pen”, the snacks were not included.",
+    },
+    {
+      latin: "Ejusdem generis",
+      say: "ay-YOOS-dem JEN-er-iss",
+      meaning: "Of the same kind.",
+      joke: "Jollof, fried rice and coconut rice are of the same kind. Amala is a separate argument.",
     },
     {
       latin: "Prima facie",
       say: "PRY-muh FAY-shee",
-      meaning: "At first sight, on the face of it.",
-      joke: "Prima facie, you understood the lecture. Then the test came.",
+      meaning: "At first sight.",
+      joke: "Prima facie, a spotless notebook means you are not taking notes.",
     },
     {
-      latin: "Locus standi",
-      say: "LOH-kus STAN-dy",
-      meaning: "The right to bring a case before a court.",
-      joke: "You have no locus standi to complain about a class you did not attend.",
+      latin: "Pro bono",
+      say: "proh BOH-noh",
+      meaning: "For the public good.",
+      joke: "Free food at a freshers’ event is pro bono. Eat responsibly.",
     },
     {
-      latin: "Delegatus non potest delegare",
-      say: "del-eh-GAY-tus non POT-est del-eh-GAH-ree",
-      meaning: "One who has been given a duty cannot pass it on to someone else.",
-      joke: "If the class rep gave you the task, you cannot hand it to your friend.",
+      latin: "Sub judice",
+      say: "sub JOO-dih-see",
+      meaning: "Under judgment; before the court.",
+      joke: "Your result is sub judice until the portal loads.",
+    },
+    {
+      latin: "Ratio decidendi",
+      say: "RAY-shee-oh dess-ih-DEN-dee",
+      meaning: "The reason for the decision.",
+      joke: "The main point is the ratio. The story about the lecturer’s student days is obiter.",
+    },
+    {
+      latin: "Obiter dictum",
+      say: "OB-it-er DIK-tum",
+      meaning: "A remark made in passing.",
+      joke: "Anything said while the lecturer wanders off topic is probably obiter.",
+    },
+    {
+      latin: "Quid pro quo",
+      say: "kwid proh kwoh",
+      meaning: "Something for something.",
+      joke: "“I will share my notes if you share your snacks” is a valid quid pro quo.",
+    },
+    {
+      latin: "Ultra vires",
+      say: "UL-truh VY-reez",
+      meaning: "Beyond the powers.",
+      joke: "A class rep deciding your exam dates would be ultra vires.",
+    },
+    {
+      latin: "Habeas corpus",
+      say: "HAY-bee-us KOR-pus",
+      meaning: "You shall have the body: produce the person.",
+      joke: "Your lecturer, at the start of every class: habeas corpus. Bring yourself.",
     },
   ],
 };
@@ -293,14 +322,75 @@ function maximOfTheDay() {
 }
 
 function setupShare() {
-  const base = location.href.split(/[?#]/)[0].replace(/[^/]*$/, "");
-  const message = `UI LLB’31 Freshers Hub: countdown, key dates, checklist and courses.\n${base}`;
+  const here = location.href.split(/[?#]/)[0];
+  const folder = here.replace(/[^/]*$/, "");
 
   document.querySelectorAll("[data-share]").forEach((link) => {
+    const sharePage = link.hasAttribute("data-share-page");
+    const text = link.dataset.shareText || "UI LLB’31 Freshers Hub: countdown, key dates, checklist and courses.";
+    const message = `${text}\n${sharePage ? here : folder}`;
+
     link.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
     link.target = "_blank";
     link.rel = "noopener";
   });
+}
+
+function enhancePage() {
+  if (!document.querySelector('link[href="update.css"]')) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "update.css";
+    document.head.append(css);
+  }
+
+  const nav = document.querySelector(".site-nav");
+  if (nav) {
+    let anchor = nav.querySelector('a[href="index.html"]');
+    [["steps.html", "Steps"], ["online.html", "Online"]].forEach(([href, label]) => {
+      if (nav.querySelector(`a[href="${href}"]`)) {
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = href;
+      link.textContent = label;
+      if (anchor) {
+        anchor.after(link);
+      } else {
+        nav.prepend(link);
+      }
+      anchor = link;
+    });
+  }
+
+  const top = document.querySelector(".site-top");
+  if (top && !document.querySelector(".updated-bar")) {
+    const bar = document.createElement("p");
+    bar.className = "updated-bar";
+    bar.textContent = `Last updated: ${formatDate(dayStart(SITE.lastUpdated))}`;
+    top.after(bar);
+  }
+}
+
+function setupVoteStatus() {
+  const box = document.querySelector("[data-vote-status]");
+  if (!box) {
+    return;
+  }
+
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date());
+  const daysLeft = Math.round((dayStart(SITE.vote.closes) - dayStart(today)) / 86400000);
+  const closing = formatDate(dayStart(SITE.vote.closes));
+
+  if (daysLeft < 0) {
+    box.textContent = "Voting has closed.";
+  } else if (daysLeft === 0) {
+    box.textContent = `Voting closes today (${closing}).`;
+  } else if (daysLeft === 1) {
+    box.textContent = `Voting closes tomorrow (${closing}).`;
+  } else {
+    box.textContent = `Voting closes in ${daysLeft} days (${closing}).`;
+  }
 }
 
 function compactDate(dateString) {
@@ -385,52 +475,15 @@ function buildSaveButtons(event) {
   return row;
 }
 
-setupShare();
-
-function addStepsLink() {
-  const nav = document.querySelector(".site-nav");
-  if (!nav || nav.querySelector('a[href="steps.html"]')) {
-    return;
-  }
-  const link = document.createElement("a");
-  link.href = "steps.html";
-  link.textContent = "Steps";
-  const dates = nav.querySelector('a[href="calendar.html"]');
-  if (dates) {
-    dates.after(link);
-  } else {
-    nav.append(link);
-  }
-}
-
-function addLastUpdated() {
-  const main = document.querySelector("main.container");
-  if (!main) {
-    return;
-  }
-  const note = document.createElement("p");
-  note.className = "updated";
-  note.textContent = `Last updated: ${SITE.lastUpdated}`;
-  main.prepend(note);
-}
-
-function setupVoteCountdown() {
-  document.querySelectorAll("[data-vote-countdown]").forEach((el) => {
-    const now = new Date();
-    const date = formatDate(dayStart(SITE.voteCloses));
-
-    if (now > dayEnd(SITE.voteCloses)) {
-      el.textContent = "The vote has closed.";
-    } else if (now >= dayStart(SITE.voteCloses)) {
-      el.textContent = `Closes today, ${date}.`;
-    } else {
-      const days = Math.ceil((dayStart(SITE.voteCloses) - now) / 86400000);
-      const left = days === 1 ? "1 day left" : `${days} days left`;
-      el.textContent = `Closes ${date} · ${left}`;
+function setupExpiry() {
+  document.querySelectorAll("[data-hide-after]").forEach((el) => {
+    if (dayEnd(el.dataset.hideAfter) < new Date()) {
+      el.hidden = true;
     }
   });
 }
 
-addStepsLink();
-addLastUpdated();
-setupVoteCountdown();
+setupShare();
+enhancePage();
+setupVoteStatus();
+setupExpiry();

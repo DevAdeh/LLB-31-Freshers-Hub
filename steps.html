@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="update.css">
 </head>
 <body>
 <div class="site-top">
@@ -27,8 +28,9 @@
   </header>
   <nav class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="calendar.html">Dates</a>
       <a href="steps.html" aria-current="page">Steps</a>
+      <a href="online.html">Online</a>
+      <a href="calendar.html">Dates</a>
       <a href="checklist.html">Checklist</a>
       <a href="courses.html">Courses</a>
       <a href="law-freshers.html">Law Freshers</a>
@@ -41,22 +43,8 @@
 <h1 class="page-title">Get ready for online lectures</h1>
 <p class="lead">Online lectures run from 14 December 2026 to 29 January 2027. You do not need to be on campus. Do these seven steps and tick each one off. Your ticks are saved on this phone.</p>
 
-<div class="panel warn">
-  <h3>Do not share your logins</h3>
-  <p>Never send your password, matric number or LMS login to anyone, and no class rep needs your password to help you. Do not post screenshots of your information page in any group.</p>
-</div>
-
-<div class="panel">
-  <h3>Summary of the virtual orientation</h3>
-  <p>Different lecturers handled LMS issues and social and academic matters. The key points:</p>
-  <ol>
-    <li><strong>Prepare:</strong> get your mind ready, get serious and prepare well for the semester.</li>
-    <li><strong>Use official sources:</strong> get your information from the official platforms. Do not go around looking for people to tell you what to do next.</li>
-    <li><strong>LMS and Telegram:</strong> UI will send the UI Telegram link to your institutional Gmail. Information will be shared there.</li>
-    <li><strong>Participate:</strong> take part in all LMS activities and classes.</li>
-    <li><strong>Live and recorded classes:</strong> synchronous classes are live, like the orientation, and you can ask questions. Asynchronous classes are pre-recorded videos and materials uploaded for you to watch later.</li>
-    <li><strong>UI website:</strong> make it your homepage in your browser so it is the first thing you see.</li>
-  </ol>
+<div class="panel notice">
+  <p><strong>Do not share your logins.</strong> Never share your email or LMS login with anyone, and never post screenshots of your Fresh Student Information Page. Only students cleared by the Admissions Office can join the virtual classes.</p>
 </div>
 
 <div class="panel total">
@@ -64,14 +52,20 @@
   <div class="bar"><div class="bar-fill" id="stepsBar"></div></div>
 </div>
 
+<div id="stepList"></div>
+
 <div class="panel">
-  <ul class="checklist" id="stepList"></ul>
+  <h3>Stuck on a step?</h3>
+  <p>Ask our class reps first, or use the official UI help desks.</p>
+  <a class="btn" href="contacts.html">See who to ask</a>
 </div>
 
-<div class="hero-actions-left">
-  <a class="btn" data-share-steps href="#">Share these steps on WhatsApp</a>
-  <button type="button" class="btn btn-ghost" id="stepsReset">Clear all ticks</button>
+<div class="card-actions">
+  <a class="btn" data-share data-share-page data-share-text="UI LLB’31: the steps to get ready for online lectures." href="#">Share these steps on WhatsApp</a>
+  <button type="button" class="btn btn-ghost" id="resetSteps">Clear all ticks</button>
 </div>
+
+<p class="muted source">Based on the Registrar’s memo of 2 December 2026 and the UI Fresh Student Information Page. Always confirm on official UI channels.</p>
 </main>
 
 <footer class="site-footer">

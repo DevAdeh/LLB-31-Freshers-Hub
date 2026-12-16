@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="update.css">
 </head>
 <body>
 <div class="site-top">
@@ -27,6 +28,8 @@
   </header>
   <nav class="site-nav" aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
+      <a href="steps.html">Steps</a>
+      <a href="online.html">Online</a>
       <a href="calendar.html">Dates</a>
       <a href="checklist.html">Checklist</a>
       <a href="courses.html">Courses</a>
@@ -60,11 +63,8 @@
 
 <section class="section">
   <h2>Our reps</h2>
-  <div class="panel">
-    <p><strong>Teejay (Tijani Mubarak)</strong><br>Temporary class representative</p>
-    <p><strong>Adeola Ejikunle (Adeh)</strong><br>Temporary assistant class representative</p>
-    <a class="btn" href="contacts.html">How to reach them</a>
-  </div>
+  <div class="grid" id="repsPreview"></div>
+  <p class="more"><a class="btn btn-ghost" href="contacts.html">How to reach them</a></p>
 </section>
 
 <section class="section">
@@ -94,8 +94,10 @@
     <a class="card link-card" href="calendar.html"><h3>Dates</h3><p>The registration, orientation and resumption timeline.</p></a>
     <a class="card link-card" href="checklist.html"><h3>Checklist</h3><p>Documents and fees to get ready, with ticks that stay saved.</p></a>
     <a class="card link-card" href="courses.html"><h3>Courses</h3><p>The eight first semester courses, with units and status.</p></a>
-    <a class="card link-card" href="law-freshers.html"><h3>Law Freshers</h3><p>Class name vote, freshmen groups and the Telegram archive.</p></a>
+    <a class="card link-card" href="law-freshers.html"><h3>Law Freshers</h3><p>Class name vote, class groups and the study archive.</p></a>
     <a class="card link-card" href="steps.html"><h3>Steps</h3><p>Seven steps to get ready for online lectures.</p></a>
+    <a class="card link-card" href="online.html"><h3>Online classes</h3><p>What to expect in the six weeks, and your classes so far.</p></a>
+    <a class="card link-card" href="wrap.html"><h3>Class wrap</h3><p>Our group chat in numbers, courtesy Zainabs.</p></a>
     <a class="card link-card" href="contacts.html"><h3>Who to ask</h3><p>Your temporary class reps and the UI help desks.</p></a>
     <a class="card link-card" href="mindset.html"><h3>Mindset</h3><p>Fresher advice and legal maxims, with a joke or two.</p></a>
   </div>
@@ -115,6 +117,7 @@
 
 <script src="site.js"></script>
 <script src="notices.js"></script>
+<script src="contacts.js"></script>
 <script src="countdown.js"></script>
 </body>
 </html>

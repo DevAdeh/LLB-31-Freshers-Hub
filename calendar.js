@@ -4,14 +4,18 @@ function daysUntil(date) {
 
 function renderTimeline() {
   const list = document.getElementById("timeline");
+  const doneList = document.getElementById("doneList");
+  const doneBox = document.getElementById("doneBox");
   const now = new Date();
+  let doneCount = 0;
 
   SITE.events.forEach((event) => {
     const start = dayStart(event.start);
     const end = dayEnd(event.end);
 
     let status = "upcoming";
-    let statusText = `In ${daysUntil(start)} days`;
+    const days = daysUntil(start);
+    let statusText = days === 1 ? "Tomorrow" : `In ${days} days`;
     if (end < now) {
       status = "past";
       statusText = "Done";
@@ -42,22 +46,30 @@ function renderTimeline() {
 
     item.append(tag, title, when, text);
 
-    if (event.link) {
+    if (event.link && status !== "past") {
       const link = document.createElement("a");
       link.className = "btn";
       link.href = event.link;
-      link.target = "_blank";
-      link.rel = "noopener";
       link.textContent = event.linkLabel;
+      if (event.link.startsWith("http")) {
+        link.target = "_blank";
+        link.rel = "noopener";
+      }
       item.append(link);
     }
 
-    if (status !== "past") {
+    if (status === "past") {
+      doneList.append(item);
+      doneCount += 1;
+    } else {
       item.append(buildSaveButtons(event));
+      list.append(item);
     }
-
-    list.append(item);
   });
+
+  if (doneCount === 0) {
+    doneBox.hidden = true;
+  }
 }
 
 renderTimeline();

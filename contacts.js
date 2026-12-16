@@ -1,44 +1,61 @@
 const CONTACTS = [
   {
-    name: "Teejay (Tijani Mubarak)",
-    greet: "Teejay",
+    short: "Teejay",
+    display: "Teejay (Tijani Mubarak)",
     role: "Temporary class representative",
     phone: "+234 706 784 3717",
   },
   {
-    name: "Adeh (Adeola Ejikunle)",
-    greet: "Adeh",
+    short: "Adeh",
+    display: "Adeola Ejikunle (Adeh)",
     role: "Temporary assistant class representative",
     phone: "+234 916 592 4915",
   },
 ];
 
-const HELP_DESKS = [
+const STAKEHOLDERS = [
   {
-    name: "Email and password problems",
-    text: "Trouble with your UI email password or signing in.",
-    email: "studentportal2@stu.ui.edu.ng",
+    display: "Boluwatife",
+    role: "Stakeholders Chairperson",
+    phone: "09018628240",
   },
   {
-    name: "Admissions Office",
-    text: "You cannot access your online learning resources.",
-    link: "https://admissions.ui.edu.ng",
-    linkLabel: "Open admissions.ui.edu.ng",
+    display: "Damola",
+    role: "Deputy Stakeholders Chairperson",
+    phone: "0911 893 2778",
+  },
+];
+
+const HELPDESKS = [
+  {
+    title: "Email password and related issues",
+    detail: "studentportal2@stu.ui.edu.ng",
+    href: "mailto:studentportal2@stu.ui.edu.ng",
+    action: "Send an email",
   },
   {
-    name: "Learner support (email)",
-    text: "Help with the virtual lectures.",
-    email: "learnersupport@stu.ui.edu.ng",
+    title: "Cannot access online learning resources",
+    detail: "admissions.ui.edu.ng",
+    href: "https://admissions.ui.edu.ng",
+    action: "Open the site",
   },
   {
-    name: "Learner support (call)",
-    text: "Call 08020928000.",
-    phone: "08020928000",
+    title: "Learner support: email",
+    detail: "learnersupport@stu.ui.edu.ng",
+    href: "mailto:learnersupport@stu.ui.edu.ng",
+    action: "Send an email",
   },
   {
-    name: "Learner support (second line)",
-    text: "Call 07044881719.",
-    phone: "07044881719",
+    title: "Learner support: phone",
+    detail: "08020928000",
+    href: "tel:+2348020928000",
+    action: "Call",
+  },
+  {
+    title: "Learner support: phone",
+    detail: "07044881719",
+    href: "tel:+2347044881719",
+    action: "Call",
   },
 ];
 
@@ -52,6 +69,9 @@ function toInternational(raw) {
 
 function renderContacts() {
   const grid = document.getElementById("contactGrid");
+  if (!grid) {
+    return;
+  }
 
   CONTACTS.forEach((person) => {
     const number = toInternational(person.phone);
@@ -60,7 +80,7 @@ function renderContacts() {
     card.className = "card";
 
     const name = document.createElement("h3");
-    name.textContent = person.name;
+    name.textContent = person.display;
 
     const role = document.createElement("p");
     role.className = "role";
@@ -75,7 +95,7 @@ function renderContacts() {
     chat.rel = "noopener";
     chat.textContent = "Message on WhatsApp";
     chat.href = `https://wa.me/${number}?text=${encodeURIComponent(
-      `Hello ${person.greet}, I am a LLB’31 fresher and I need help with: `
+      `Hello ${person.short}, I am a LLB’31 fresher and I need help with: `
     )}`;
 
     const call = document.createElement("a");
@@ -89,55 +109,102 @@ function renderContacts() {
   });
 }
 
-function renderHelpDesks() {
+function renderStakeholders() {
+  const grid = document.getElementById("stakeGrid");
+  if (!grid) {
+    return;
+  }
+
+  STAKEHOLDERS.forEach((person) => {
+    const number = toInternational(person.phone);
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const name = document.createElement("h3");
+    name.textContent = person.display;
+
+    const role = document.createElement("p");
+    role.className = "role";
+    role.textContent = person.role;
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const chat = document.createElement("a");
+    chat.className = "btn";
+    chat.target = "_blank";
+    chat.rel = "noopener";
+    chat.textContent = "Message on WhatsApp";
+    chat.href = `https://wa.me/${number}?text=${encodeURIComponent(
+      "Hello, I would like to indicate my interest in contesting for the position of "
+    )}`;
+
+    const call = document.createElement("a");
+    call.className = "btn btn-ghost";
+    call.textContent = "Call";
+    call.href = `tel:+${number}`;
+
+    actions.append(chat, call);
+    card.append(name, role, actions);
+    grid.append(card);
+  });
+}
+
+function renderHelpdesks() {
   const grid = document.getElementById("helpGrid");
   if (!grid) {
     return;
   }
 
-  HELP_DESKS.forEach((desk) => {
+  HELPDESKS.forEach((desk) => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = desk.title;
+
+    const detail = document.createElement("p");
+    detail.className = "role";
+    detail.textContent = desk.detail;
+
+    const link = document.createElement("a");
+    link.className = "btn btn-ghost";
+    link.href = desk.href;
+    link.textContent = desk.action;
+    if (desk.href.startsWith("http")) {
+      link.target = "_blank";
+      link.rel = "noopener";
+    }
+
+    card.append(title, detail, link);
+    grid.append(card);
+  });
+}
+
+function renderRepsPreview() {
+  const grid = document.getElementById("repsPreview");
+  if (!grid) {
+    return;
+  }
+
+  CONTACTS.forEach((person) => {
     const card = document.createElement("article");
     card.className = "card";
 
     const name = document.createElement("h3");
-    name.textContent = desk.name;
+    name.textContent = person.display;
 
-    const text = document.createElement("p");
-    text.textContent = desk.text;
+    const role = document.createElement("p");
+    role.className = "role";
+    role.textContent = person.role;
 
-    const actions = document.createElement("div");
-    actions.className = "card-actions";
-
-    if (desk.email) {
-      const mail = document.createElement("a");
-      mail.className = "btn";
-      mail.href = `mailto:${desk.email}`;
-      mail.textContent = `Email ${desk.email}`;
-      actions.append(mail);
-    }
-
-    if (desk.phone) {
-      const call = document.createElement("a");
-      call.className = "btn";
-      call.href = `tel:+${toInternational(desk.phone)}`;
-      call.textContent = `Call ${desk.phone}`;
-      actions.append(call);
-    }
-
-    if (desk.link) {
-      const open = document.createElement("a");
-      open.className = "btn";
-      open.href = desk.link;
-      open.target = "_blank";
-      open.rel = "noopener";
-      open.textContent = desk.linkLabel;
-      actions.append(open);
-    }
-
-    card.append(name, text, actions);
+    card.append(name, role);
     grid.append(card);
   });
 }
 
 renderContacts();
-renderHelpDesks();
+renderStakeholders();
+renderHelpdesks();
+renderRepsPreview();
