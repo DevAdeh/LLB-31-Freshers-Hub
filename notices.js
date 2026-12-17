@@ -47,15 +47,15 @@ const NOTICES = [
   },
   {
     date: "2026-12-13",
+    title: "Check announcements every day",
+    text: "Important information is shared on the LMS and in the class group. Missing an assignment notice can cost you marks, so check both daily.",
+  },
+  {
+    date: "2026-12-13",
     title: "New group links",
     text: "The academic group for class discussions has a new link, and the Welfare team has opened a new group after the WhatsApp suspension. Both are on the Law Freshers page.",
     link: "law-freshers.html",
     linkLabel: "Get the links",
-  },
-  {
-    date: "2026-12-13",
-    title: "Check announcements every day",
-    text: "Important information is shared on the LMS and in the class group. Missing an assignment notice can cost you marks, so check both daily.",
   },
   {
     date: "2026-12-10",
