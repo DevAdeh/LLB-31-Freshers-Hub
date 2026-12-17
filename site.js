@@ -14,7 +14,7 @@ const SITE = {
     github: "https://github.com/DevAdeh",
   },
 
-  lastUpdated: "2026-12-16",
+  lastUpdated: "2026-12-17",
   session: "2026/2027",
   vote: {
     closes: "2026-12-19",
