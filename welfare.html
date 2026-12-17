@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141012">
+  <title>Welfare essentials | LLB’31 Freshers Hub</title>
+  <meta name="description" content="Back-to-campus essentials list from the Welfare Team, with tickable items for UI LLB’31 freshers.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Welfare essentials | LLB’31 Freshers Hub">
+  <meta property="og:description" content="Back-to-campus essentials list from the Welfare Team, with tickable items for UI LLB’31 freshers.">
+  <meta property="og:image" content="https://llb-31-freshers-hub.vercel.app/og-image.png">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="update.css">
+</head>
+<body>
+<div class="site-top">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="UI LLB’31 logo" class="logo">
+      <span>LLB’31 Freshers Hub</span>
+    </a>
+  </header>
+  <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="steps.html">Steps</a>
+      <a href="online.html">Online</a>
+      <a href="calendar.html">Dates</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="welfare.html" aria-current="page">Welfare</a>
+      <a href="courses.html">Courses</a>
+      <a href="law-freshers.html">Law Freshers</a>
+      <a href="mindset.html">Mindset</a>
+      <a href="contacts.html">Who to ask</a>
+  </nav>
+</div>
+
+<main class="container">
+<h1 class="page-title">Back-to-campus essentials</h1>
+<p class="lead">A list from the Welfare Team to help you prepare for school, in addition to clothes and food. Tick items as you buy them — your ticks are saved on this phone.</p>
+
+<div class="panel notice">
+  <p><strong>Start with the starred (★) items.</strong> You don’t have to buy everything at once. Buy gradually, a little at a time, and check hostel rules before buying a kettle or iron.</p>
+  <p class="muted">Compiled by the Welfare Committee, LLB’31. Shared in the class group by Shekinah.</p>
+</div>
+
+<div class="panel total">
+  <p id="welfareTotalText" class="total-text"></p>
+  <div class="bar"><div class="bar-fill" id="welfareTotalBar"></div></div>
+</div>
+
+<div id="welfareSections"></div>
+
+<div class="panel">
+  <h3>Quick tips</h3>
+  <ul class="guide-list">
+    <li>Start with the starred items.</li>
+    <li>Buy gradually, a little at a time.</li>
+    <li>Check hostel rules before buying a kettle or iron.</li>
+    <li>Share with roommates.</li>
+  </ul>
+</div>
+
+<button type="button" class="btn btn-ghost" id="resetWelfareBtn">Clear all ticks</button>
+</main>
+
+<footer class="site-footer">
+  <p><a class="share-link" data-share href="#">Share this site on WhatsApp</a></p>
+  <p>Coded by <a href="https://github.com/DevAdeh" target="_blank" rel="noopener">DevAdeh</a> &middot; <span data-year></span></p>
+  <p class="fine">An unofficial class website. Dates and amounts come from class group messages, so always confirm on official UI channels.</p>
+</footer>
+
+<script src="site.js"></script>
+<script src="welfare.js"></script>
+</body>
+</html>

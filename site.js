@@ -2,19 +2,26 @@ const SITE = {
   targets: {
     resumption: { label: "Physical resumption", date: "2027-02-08" },
     ramadan: { label: "Ramadan (approximate)", date: "2027-02-08" },
-    primus: { label: "Primus’s birthday", date: "2027-02-08" },
   },
 
   links: {
     portal: "https://mis.ui.edu.ng/hallmatric/",
     nameVote: "https://forms.gle/L34xkPfjetBg9n2RA",
-    academicDesk: "https://chat.whatsapp.com/ISxTEdrsW8gCMpjJWEi9CW?s=cl&p=a&iam=2",
-    opportunityDesk: "https://chat.whatsapp.com/E0G2ODzo6iM0LSiuHBoRnw?s=cl&p=a&iam=2",
+    academicDiscussionGroup: "https://chat.whatsapp.com/JhNupEJIHfiLsoR0wAIO5i?s=cl&p=a&iam=2",
+    opportunityDesk: "https://chat.whatsapp.com/LH2Gj4mSgVOIHxBV8Q931K?s=cl&p=i&iam=2",
+    academicDesk: "https://chat.whatsapp.com/ISxTEdrsW8gCMpjJWEi9CW?s=cl&p=i&iam=2",
+    telegramArchive: "https://t.me/+5skgudvc2fBjNjg0",
     github: "https://github.com/DevAdeh",
   },
 
   lastUpdated: "2026-12-16",
-  vote: { closes: "2026-12-19" },
+  session: "2026/2027",
+  vote: {
+    closes: "2026-12-19",
+    count: 72,
+    note: "72 votes so far — vote if you have not.",
+    link: "https://forms.gle/L34xkPfjetBg9n2RA",
+  },
 
   events: [
     {
@@ -58,7 +65,7 @@ const SITE = {
       title: "Class name vote closes",
       start: "2026-12-19",
       end: "2026-12-19",
-      text: "The final vote for our class name closes on 19 December 2026. The finalists are Juris Prime, Culmen Juris, Astra Iuris and Lumen Iustitiae.",
+      text: "The final vote for our class name closes on 19 December 2026. The finalists are Juris Prime, Culmen Juris, Astra Iuris and Lumen Iustitiae. 72 votes so far.",
       linkLabel: "Open the vote form",
       link: "https://forms.gle/L34xkPfjetBg9n2RA",
     },
@@ -381,15 +388,16 @@ function setupVoteStatus() {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date());
   const daysLeft = Math.round((dayStart(SITE.vote.closes) - dayStart(today)) / 86400000);
   const closing = formatDate(dayStart(SITE.vote.closes));
+  const countNote = SITE.vote.note ? ` ${SITE.vote.note}` : "";
 
   if (daysLeft < 0) {
     box.textContent = "Voting has closed.";
   } else if (daysLeft === 0) {
-    box.textContent = `Voting closes today (${closing}).`;
+    box.textContent = `Voting closes today (${closing}).${countNote}`;
   } else if (daysLeft === 1) {
-    box.textContent = `Voting closes tomorrow (${closing}).`;
+    box.textContent = `Voting closes tomorrow (${closing}).${countNote}`;
   } else {
-    box.textContent = `Voting closes in ${daysLeft} days (${closing}).`;
+    box.textContent = `Voting closes in ${daysLeft} days (${closing}).${countNote}`;
   }
 }
 

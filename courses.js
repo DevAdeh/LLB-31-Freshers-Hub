@@ -1,5 +1,5 @@
 const COURSE_INFO = {
-  session: "2025/2026",
+  session: "2026/2027",
   note: "These are the eight first semester courses our class is focusing on. Confirm everything on the LMS and official UI notices.",
   resource: {
     title: "100L First Semester Focused Reading Pack",
@@ -12,13 +12,19 @@ const COURSES = [
   { code: "LAW 101", title: "English for Legal Writing", units: 2, status: "Compulsory" },
   { code: "PUL 101", title: "Legal Methods I", units: 4, status: "Compulsory" },
   { code: "GST 111", title: "Communication in English I", units: 2, status: "Compulsory" },
-  { code: "GST 112", title: "Nigerian Peoples and Culture", units: 2, status: "Compulsory" },
+  {
+    code: "GST 112",
+    title: "Nigerian Peoples and Culture",
+    units: 2,
+    status: "Compulsory",
+    note: "Taught by Dr. Kadishi Oliseh. Online classes hold on Thursdays, 9:00 to 10:00 AM. Weekly course outline and recaps are on the LMS.",
+  },
   {
     code: "POS 103",
     title: "Organisation of Government",
     units: 2,
     status: "Compulsory",
-    note: "Week 1 (14 to 18 December): watch the welcome videos, join the forum discussion, and check the LMS announcement page for the schedule of the video session with the lecturer.",
+    note: "Taught by Afolabi Oladejo. Week 1 (14 to 18 December): watch the welcome videos, join the forum discussion, and check the LMS announcement page for the schedule of the video session with the lecturer. See the class summary on the Online page.",
   },
   {
     code: "PHL 105",
