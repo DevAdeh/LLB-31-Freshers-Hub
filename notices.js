@@ -26,9 +26,9 @@ const NOTICES = [
   },
   {
     date: "2026-12-16",
-    title: "Discussion task: Choosing UI",
+    title: "Discussion task: Why I Chose UI",
     text: "Write the reasons why you chose UI in the discussion forum on the LMS, the same way as the POS 103 discussion.",
-    link: "https://lms.ui.edu.ng/mod/forum/view.php?id=23974",
+    link: "https://lms.ui.edu.ng/mod/forum/view.php?id=26421",
     linkLabel: "Open the forum",
   },
   {
