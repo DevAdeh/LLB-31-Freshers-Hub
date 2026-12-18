@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="update.css">
   <link rel="manifest" href="manifest.json">
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head>
 <body>
 <div class="site-top">
@@ -61,6 +62,11 @@
 <section class="section">
   <h2>Notice board</h2>
   <ul class="notice-list" id="noticeList"></ul>
+  <div class="panel" id="notifyBox">
+  <h3>Get class alerts</h3>
+  <p class="muted">Turn on notifications so urgent updates reach your phone.</p>
+  <button type="button" class="btn" id="enableNotif">Enable notifications</button>
+</div>
 </section>
 
 <section class="section">

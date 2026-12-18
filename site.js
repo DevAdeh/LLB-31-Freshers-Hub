@@ -500,3 +500,18 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   });
 }
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: "6393e5d0-e689-41d4-b6f8-3143bb060bf8",
+  });
+});
+const notifBtn = document.getElementById("enableNotif");
+if (notifBtn) {
+  notifBtn.addEventListener("click", async () => {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.Notifications.requestPermission();
+    });
+  });
+}
