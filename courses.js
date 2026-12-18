@@ -10,7 +10,6 @@ const COURSE_INFO = {
 
 const COURSES = [
   { code: "LAW 101", title: "English for Legal Writing", units: 2, status: "Compulsory" },
-  { code: "PUL 101", title: "Legal Methods I", units: 4, status: "Compulsory" },
   { code: "GST 111", title: "Communication in English I", units: 2, status: "Compulsory" },
   {
     code: "GST 112",
@@ -26,12 +25,20 @@ const COURSES = [
     status: "Compulsory",
     note: "Taught by Afolabi Oladejo. Week 1 (14 to 18 December): watch the welcome videos, join the forum discussion, and check the LMS announcement page for the schedule of the video session with the lecturer. See the class summary on the Online page.",
   },
-  {
+    {
+    code: "PUL 101",
+    title: "Legal Methods I",
+    units: 4,
+    status: "Compulsory",
+    note: "Taught by Prof. Dr Adeyemo. Interactive class. Legal Method teaches how to think like a lawyer. See the class summary on the Online page and the Introduction Padlet.",
+    link: { href: "https://padlet.com/deborahdadeyemo/legal-aspiration-collage-s026hxzhdcnwcgjdnqvk", label: "Open PUL 101 Padlet" },
+  },
+    {
     code: "PHL 105",
     title: "Introduction to Political Philosophy",
     units: 2,
     status: "Compulsory",
-    note: "Classes start on 20 December and hold every Monday, 12:00 to 1:00 PM on Zoom. Enrol on the LMS and use the Zoom link your lecturer shares with the class.",
+    note: "Classes start 20 December, every Monday 12:00–1:00 PM on Zoom. Enrol on LMS first. See the combined class summary on the Online page.",
     link: { href: "https://lms.ui.edu.ng/course/view.php?id=242", label: "Enrol on the LMS" },
   },
   { code: "PSY 101", title: "Introduction to Psychology", units: 2, status: "Elective" },
