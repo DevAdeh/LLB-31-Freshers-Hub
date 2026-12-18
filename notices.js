@@ -2,6 +2,14 @@ const NOTICES = [
     {
     date: "2026-12-18",
     pinned: true,
+    title: "UI Student Evaluation Form — complete for every course",
+    text: "CETeL wants feedback on the ongoing six-week virtual lectures. Please complete the evaluation form for every course you take.",
+    link: "https://docs.google.com/forms/d/e/1FAIpQLSeQ6uv-YDSms9HudQY906dFQoOdvanO-tg_sOKQhDsqOaXg5w/viewform",
+    linkLabel: "Open the evaluation form",
+  },
+    {
+    date: "2026-12-18",
+    pinned: true,
     title: "PUL 101: Introduction Padlet Link",
     text: "From today's PUL 101 class. Use the link to fill in your introduction / legal aspiration collage on Padlet.",
     link: "https://padlet.com/deborahdadeyemo/legal-aspiration-collage-s026hxzhdcnwcgjdnqvk",
