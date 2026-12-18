@@ -1,4 +1,12 @@
 const NOTICES = [
+    {
+    date: "2026-12-18",
+    pinned: true,
+    title: "PUL 101: Introduction Padlet Link",
+    text: "From today's PUL 101 class. Use the link to fill in your introduction / legal aspiration collage on Padlet.",
+    link: "https://padlet.com/deborahdadeyemo/legal-aspiration-collage-s026hxzhdcnwcgjdnqvk",
+    linkLabel: "Open the Padlet",
+  },
   {
     date: "2026-12-16",
     pinned: true,

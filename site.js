@@ -1,8 +1,10 @@
 const SITE = {
   targets: {
-    resumption: { label: "Physical resumption", date: "2027-02-08" },
-    ramadan: { label: "Ramadan (approximate)", date: "2027-02-08" },
-  },
+  resumption: { label: "Physical resumption", date: "2027-02-08" },
+  ramadan: { label: "Ramadan (approximate)", date: "2027-02-08" },
+  christmas: { label: "Christmas Day", date: "2026-12-25" },
+  newyear: { label: "New Year's Day", date: "2027-01-01" },
+},
 
   links: {
     portal: "https://mis.ui.edu.ng/hallmatric/",
