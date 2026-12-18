@@ -503,8 +503,10 @@ if ("serviceWorker" in navigator) {
 window.OneSignalDeferred = window.OneSignalDeferred || [];
 OneSignalDeferred.push(async function(OneSignal) {
   await OneSignal.init({
-    appId: "6393e5d0-e689-41d4-b6f8-3143bb060bf8",
-  });
+  appId: "6393e5d0-e689-41d4-b6f8-3143bb060bf8",
+  serviceWorkerPath: "push/onesignal/OneSignalSDKWorker.js",
+  serviceWorkerParam: { scope: "/push/onesignal/" }
+});
 });
 const notifBtn = document.getElementById("enableNotif");
 if (notifBtn) {
