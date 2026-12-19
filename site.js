@@ -362,7 +362,7 @@ function setupShare() {
 
   document.querySelectorAll("[data-share]").forEach((link) => {
     const sharePage = link.hasAttribute("data-share-page");
-    const text = link.dataset.shareText || "UI LLB’31 Freshers Hub: countdown, key dates, checklist and courses.";
+    const text = link.dataset.shareText || "Culmen Juris LLB’31 Hub: countdown, key dates, checklist and courses.";
     const message = `${text}\n${sharePage ? here : folder}`;
 
     link.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
