@@ -12,7 +12,29 @@ const NOTICES = [
     text: "The LMS is back up. Please still check the official UI freshers Telegram group for class updates and timetable changes.",
     link: "https://t.me/+AXyUkmJjQchlOGQ0",
     linkLabel: "Join UI Telegram group",
-  },  
+  },
+  {
+    date: "2026-12-19",
+    pinned: true,
+    title: "Check Tasks for latest assignments",
+    text: "Latest tasks are now in the Task Tracker: PUL 101 Padlet (Legal Aspiration Collage) and GST 111 'Why I Chose UI' forum post.",
+    link: "tasks.html",
+    linkLabel: "Open Task Tracker",
+  },
+  {
+    date: "2026-12-16",
+    pinned: false,
+    title: "Thinking of contesting for a leadership position?",
+    text: "Anyone who plans to contest for a leadership position on campus next session should tell the Stakeholders Council as soon as possible.",
+    link: "contacts.html#stakeholders",
+    linkLabel: "See who to tell",
+  },
+  {
+    date: "2026-12-13",
+    pinned: false,
+    title: "Check announcements every day",
+    text: "Important information is shared on the LMS and in the class group. Missing an assignment notice can cost you marks, so check both daily.",
+  },
 ];
 
 function formatShort(date) {
@@ -67,4 +89,4 @@ function renderNotices() {
   });
 }
 
-renderNotices();renderNotices();
+renderNotices();
