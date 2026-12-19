@@ -201,6 +201,8 @@
       status.textContent = 'Account created! You can now log in above.';
       document.getElementById('signupForm').reset();
     });
+    const { data: { session } } = await supabase.auth.getSession();
+if (session) window.location.href = 'index.html';
   </script>
 </body>
 </html>
