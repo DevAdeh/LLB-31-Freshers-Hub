@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141012">
+  <title>Task Tracker | Culmen Juris LLB’31 Hub</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="update.css">
+  <script type="module" src="auth-check.js"></script>
+</head>
+<body>
+<div class="site-top">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Culmen Juris LLB’31 logo" class="logo">
+      <span>Culmen Juris LLB’31 Hub</span>
+    </a>
+    <button id="logoutBtn" class="btn btn-ghost">Log out</button>
+  </header>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="steps.html">Steps</a>
+    <a href="online.html">Online</a>
+    <a href="calendar.html">Dates</a>
+    <a href="checklist.html">Checklist</a>
+    <a href="tasks.html" aria-current="page">Tasks</a>
+    <a href="welfare.html">Welfare</a>
+    <a href="courses.html">Courses</a>
+    <a href="law-freshers.html">Culmen Juris</a>
+    <a href="mindset.html">Mindset</a>
+    <a href="contacts.html">Who to ask</a>
+  </nav>
+</div>
+
+<main class="container">
+  <h1 class="page-title">Task & Assignment Tracker</h1>
+  <p class="lead">Add your tasks, mark them as done, and nothing gets lost. Saved on this phone.</p>
+
+  <div class="panel">
+    <form id="taskForm">
+      <input type="text" id="taskTitle" placeholder="Task title (e.g. GST 111 forum post)" required>
+      <input type="text" id="taskCourse" placeholder="Course code (e.g. GST 111, PUL 101)">
+      <input type="date" id="taskDue">
+      <button type="submit" class="btn">Add task</button>
+    </form>
+  </div>
+
+  <div class="panel total">
+    <p id="taskProgress" class="total-text"></p>
+    <div class="bar"><div class="bar-fill" id="taskBar"></div></div>
+  </div>
+
+  <div class="filters" id="taskFilters"></div>
+  <ul class="course-list" id="taskList"></ul>
+
+  <button type="button" class="btn btn-ghost" id="clearDone">Clear completed</button>
+</main>
+
+<footer class="site-footer">
+  <p>Coded by <a href="https://github.com/DevAdeh" target="_blank" rel="noopener">DevAdeh</a> &middot; <span data-year></span></p>
+  <p class="fine">An unofficial class website. Saved only on this phone.</p>
+</footer>
+
+<script src="site.js"></script>
+<script src="tasks.js"></script>
+</body>
+</html>
