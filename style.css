@@ -205,3 +205,25 @@ a { color: var(--red); }
 
 .course-note { color: var(--muted); font-size: 0.9rem; }
 .course-link { justify-self: start; margin-top: 6px; }
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#logoutBtn {
+  flex: none;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  color: #ff8f9f;
+  border: 1px solid #ff8f9f;
+  background: transparent;
+  border-radius: 999px;
+}
+
+#logoutBtn:hover {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
