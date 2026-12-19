@@ -12,31 +12,7 @@ const NOTICES = [
     text: "The LMS is back up. Please still check the official UI freshers Telegram group for class updates and timetable changes.",
     link: "https://t.me/+AXyUkmJjQchlOGQ0",
     linkLabel: "Join UI Telegram group",
-  },
-  {
-    date: "2026-12-19",
-    pinned: true,
-    title: "Check Tasks for latest assignments",
-    text: "Latest tasks are now in the Task Tracker: PUL 101 Padlet (Legal Aspiration Collage) and GST 111 'Why I Chose UI' forum post.",
-    link: "tasks.html",
-    linkLabel: "Open Task Tracker",
-  },
-  {
-    date: "2026-12-18",
-    pinned: false,
-    title: "PUL 101: Legal Aspiration Collage on Padlet",
-    text: "Complete your PUL 101 introduction on Padlet.",
-    link: "https://padlet.com/deborahdadeyemo/legal-aspiration-collage-s026hxzhdcnwcgjdnqvk",
-    linkLabel: "Open Padlet",
-  },
-  {
-    date: "2026-12-18",
-    pinned: false,
-    title: "GST 111: Why I Chose UI forum",
-    text: "Post your response on the LMS forum for Week 1 Activity 2B.",
-    link: "https://lms.ui.edu.ng/mod/forum/view.php?id=26421",
-    linkLabel: "Open forum",
-  },
+  },  
 ];
 
 function formatShort(date) {
