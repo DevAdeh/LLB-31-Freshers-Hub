@@ -16,15 +16,9 @@ const SITE = {
     github: "https://github.com/DevAdeh",
   },
 
-  lastUpdated: "2026-12-18",
+  lastUpdated: "2026-12-20",
   session: "2026/2027",
-  vote: {
-    closes: "2026-12-19",
-    count: 72,
-    note: "72 votes so far — vote if you have not.",
-    link: "https://forms.gle/L34xkPfjetBg9n2RA",
-  },
-
+  
   events: [
     {
       id: "registration",
@@ -62,31 +56,7 @@ const SITE = {
       linkLabel: "Register for the conference",
       link: "https://us06web.zoom.us/meeting/register/JpveAcqpRsW46WYMv0LqHA",
     },
-    {
-      id: "vote",
-      title: "Class name vote closes",
-      start: "2026-12-19",
-      end: "2026-12-19",
-      text: "The final vote for our class name closes on 19 December 2026. The finalists are Juris Prime, Culmen Juris, Astra Iuris and Lumen Iustitiae. 72 votes so far.",
-      linkLabel: "Open the vote form",
-      link: "https://forms.gle/L34xkPfjetBg9n2RA",
-    },
-    {
-      id: "phl105",
-      title: "PHL 105 virtual classes begin",
-      start: "2026-12-20",
-      end: "2026-12-20",
-      text: "Virtual classes for PHL 105, Introduction to Political Philosophy, start on Sunday 20 December 2026. Enrol for the correct course on the LMS first.",
-      linkLabel: "Enrol on the LMS",
-      link: "https://lms.ui.edu.ng/course/view.php?id=242",
-    },
-    {
-      id: "pos103",
-      title: "POS 103 classes begin",
-      start: "2026-12-21",
-      end: "2026-12-21",
-      text: "POS 103 classes hold every Monday from 12:00 to 1:00 PM, starting on 21 December 2026.",
-    },
+    
     {
       id: "course-reg",
       title: "Course registration starts",
