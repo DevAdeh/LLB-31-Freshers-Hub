@@ -2,7 +2,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 const supabase = createClient(
   'https://ovvabxczsxtilsaojlxa.supabase.co',
-  'YOUR_ANON_KEY_HERE'
+  'sb_publishable_DVn_320ebEwZkOMLUmiDqA_GXL8mVR5'
 );
 
 const { data: { session } } = await supabase.auth.getSession();
