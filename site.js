@@ -29,6 +29,7 @@ const SITE = {
       linkLabel: "Open the registration page",
       link: "https://mis.ui.edu.ng/hallmatric/",
     },
+    
     {
       id: "orientation",
       title: "Virtual orientation",
@@ -71,6 +72,13 @@ const SITE = {
       end: "2027-02-08",
       text: "This date comes from the class group’s countdown. Confirm it on official UI notices.",
     },
+    {
+  id: "vote-done",
+  title: "Class name vote closed — Culmen Juris chosen",
+  start: "2026-12-19",
+  end: "2026-12-19",
+  text: "Culmen Juris won with 39% of the 77 votes.",
+},
   ],
 
   maxims: [
@@ -242,6 +250,54 @@ const SITE = {
       meaning: "You shall have the body: produce the person.",
       joke: "Your lecturer, at the start of every class: habeas corpus. Bring yourself.",
     },
+    {
+  latin: "Caveat venditor",
+  say: "KAV-ee-at ven-DEE-tor",
+  meaning: "Let the seller beware.",
+  joke: "If you sell ‘original’ past questions, make sure they are original."
+},
+{
+  latin: "In dubio pro reo",
+  say: "in DOO-bee-oh pro RAY-oh",
+  meaning: "When in doubt, favour the accused.",
+  joke: "When in doubt about whether the lecturer will test that case, favour the ratio decidendi."
+},
+{
+  latin: "Falsus in uno, falsus in omnibus",
+  say: "FAL-sus in OO-noh, FAL-sus in OM-ni-bus",
+  meaning: "False in one thing, false in everything.",
+  joke: "If your citation is wrong in one case, the whole submission looks shaky."
+},
+{
+  latin: "Nemo tenetur se ipsum accusare",
+  say: "NEE-moh ten-AY-tur say IP-sum ak-koo-ZAH-ray",
+  meaning: "No one is bound to accuse himself.",
+  joke: "You are not required to explain why your notes are still blank."
+},
+{
+  latin: "Res judicata pro veritate habetur",
+  say: "rays joo-dih-KAH-tuh pro ver-ih-TAY-tay HAB-eh-tur",
+  meaning: "A matter judged is taken as truth.",
+  joke: "Once the lecturer marks it, the score is the truth — go and appeal with humility."
+},
+{
+  latin: "Qui tacet consentire videtur",
+  say: "kwee TAH-ket kon-sen-TEE-ray vih-DAY-tur",
+  meaning: "He who is silent is taken to consent.",
+  joke: "Silence when the class rep asks ‘who has done the assignment?’ is consent to be questioned."
+},
+{
+  latin: "Ubi societas, ibi jus",
+  say: "OO-bee soh-SY-eh-tas, IB-ee jus",
+  meaning: "Where there is society, there is law.",
+  joke: "Where there is a class group, there is a constitution (and a lot of gist)."
+},
+{
+  latin: "Nemo judex sine lege",
+  say: "NEE-moh JOO-deks SY-nee LEE-jee",
+  meaning: "No judge without law.",
+  joke: "No class rep without the class group’s approval."
+}
   ],
 };
 
