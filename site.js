@@ -520,3 +520,15 @@ if (notifBtn) {
     });
   });
 }
+const logoutBtn = document.getElementById("logoutBtn");
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", async () => {
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    const supabase = createClient(
+      'https://ovvabxczsxtilsaojlxa.supabase.co',
+      'sb_publishable_DVn_320ebEwZkOMLUmiDqA_GXL8mVR5'
+    );
+    await supabase.auth.signOut();
+    window.location.href = 'login.html';
+  });
+}
