@@ -227,3 +227,5 @@ a { color: var(--red); }
   color: #fff;
   border-color: var(--red);
 }
+body { visibility: hidden; }
+body.authed { visibility: visible; }
