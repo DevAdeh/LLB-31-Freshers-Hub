@@ -4,6 +4,22 @@ let filter = "All";
 
 const DEFAULT_TASKS = [
   {
+    id: "gst111-week2",
+    title: "GST 111 Week 2 Forum: Online Learning (Overdue)",
+    course: "GST 111",
+    due: "Dec 21, 2026 (12:01 AM)",
+    done: false,
+    link: "https://lms.ui.edu.ng"
+  },
+  {
+    id: "pos103-week2",
+    title: "POS 103 Week 2 Forum: One Problem Government Should Fix",
+    course: "POS 103",
+    due: "Dec 24, 2026 (11:59 PM)",
+    done: false,
+    link: "https://lms.ui.edu.ng"
+  },
+  {
     id: "pul-padlet",
     title: "PUL 101: Legal Aspiration Collage on Padlet",
     course: "PUL 101",
