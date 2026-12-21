@@ -4,7 +4,7 @@ let filter = "All";
 
 const DEFAULT_TASKS = [
   {
-    id: "gst111-week2",
+    id: "gst111-week2-forum",
     title: "GST 111 Week 2 Forum: Online Learning (Overdue)",
     course: "GST 111",
     due: "Dec 21, 2026 (12:01 AM)",
@@ -12,7 +12,15 @@ const DEFAULT_TASKS = [
     link: "https://lms.ui.edu.ng"
   },
   {
-    id: "pos103-week2",
+    id: "gst111-week2-activity1",
+    title: "GST 111 Week 2 Activity 1: Read Morphemes notes & slides",
+    course: "GST 111",
+    due: "Before Wed, Dec 23",
+    done: false,
+    link: "https://drive.google.com/drive/folders/0AGTxLMLDHItXUk9PVA"
+  },
+  {
+    id: "pos103-week2-forum",
     title: "POS 103 Week 2 Forum: One Problem Government Should Fix",
     course: "POS 103",
     due: "Dec 24, 2026 (11:59 PM)",
