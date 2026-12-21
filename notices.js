@@ -1,4 +1,28 @@
 const NOTICES = [
+    {
+    date: "2026-12-21",
+    pinned: true,
+    title: "GST 111 Week 2: Morphemes + Online Learning forum",
+    text: "Week 2 Activity 1: read the Morphemes notes/slides. Activity 2 forum (Online Learning) was due 21 Dec 12:01 AM — post if you haven't. Live Zoom class: Wed 23 Dec, 4–5 PM.",
+    link: "https://drive.google.com/drive/folders/0AGTxLMLDHItXUk9PVA",
+    linkLabel: "Open GST 111 Week 2 notes",
+  },
+  {
+    date: "2026-12-21",
+    pinned: true,
+    title: "POS 103 Week 2 Forum due Thursday",
+    text: "Topic: One Problem Government Should Fix. Due Thursday, 24 December 2026, 11:59 PM on the LMS.",
+    link: "https://lms.ui.edu.ng",
+    linkLabel: "Open LMS forum",
+  },
+  {
+    date: "2026-12-21",
+    pinned: true,
+    title: "GST 111 Live Zoom — Wednesday 23 Dec, 4–5 PM",
+    text: "Week 2 video conference with Dr M.A. Tella and Prof. Oloruntoba. Join 5 minutes early.",
+    link: "https://us06web.zoom.us/meeting/register/lz9mAxTqTyGycNnX-2vpg",
+    linkLabel: "Register for Zoom",
+  },
   {
     date: "2026-12-19",
     pinned: true,
