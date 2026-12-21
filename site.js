@@ -21,6 +21,33 @@ const SITE = {
   
   events: [
     {
+  id: "gst111-week2-vc",
+  title: "GST 111 Week 2 Video Conference",
+  start: "2026-12-23",
+  end: "2026-12-23",
+  text: "Topic: Morphemes in English Grammar. Live via Zoom, 4:00–5:00 PM. Join 5 minutes early.",
+  linkLabel: "Join Zoom",
+  link: "https://us06web.zoom.us/meeting/register/lz9mAxTqTyGycNnX-2vpg",
+},
+{
+  id: "pos103-week2-forum",
+  title: "POS 103 Week 2 Forum due",
+  start: "2026-12-24",
+  end: "2026-12-24",
+  text: "Forum topic: One Problem Government Should Fix. Due Thursday, 24 December 2026, 11:59 PM on the LMS.",
+  linkLabel: "Open LMS",
+  link: "https://lms.ui.edu.ng",
+},
+{
+  id: "phl105-weekly",
+  title: "PHL 105 — every Monday 12:00–1:00 PM",
+  start: "2026-12-20",
+  end: "2027-01-29",
+  text: "Introduction to Political Philosophy holds every Monday, 12:00–1:00 PM on Zoom. Join via the LMS Zoom link.",
+  linkLabel: "Join PHL 105 Zoom",
+  link: "https://us06web.zoom.us/meetings/88628654678/invitations?signature=_7Iy7jDjUZ1iEDFvP5gGRKD23X9ETFq6yWKj2R5Rb04",
+},
+    {
       id: "registration",
       title: "Virtual registration",
       start: "2026-12-07",
