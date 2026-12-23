@@ -31,14 +31,7 @@ const NOTICES = [
     link: "https://lms.ui.edu.ng",
     linkLabel: "Open LMS forum",
   },
-  {
-    date: "2026-12-21",
-    pinned: true,
-    title: "GST 111 Live Zoom — Wednesday 23 Dec, 4–5 PM",
-    text: "Week 2 video conference with Dr M.A. Tella and Prof. Oloruntoba. Join 5 minutes early.",
-    link: "https://us06web.zoom.us/meeting/register/lz9mAxTqTyGycNnX-2vpg",
-    linkLabel: "Register for Zoom",
-  },
+  
   {
     date: "2026-12-19",
     pinned: true,
