@@ -1,4 +1,20 @@
 const NOTICES = [
+      {
+    date: "2026-12-23",
+    pinned: true,
+    title: "🚀 Culmen Juris LLB’31 is now online!",
+    text: "Our class social media platforms are officially LIVE. Follow us on TikTok, X, Instagram and Substack for law content, trends and pressing issues. Let's make Culmen Juris known across campus and beyond!",
+    link: "law-freshers.html#socials",
+    linkLabel: "Follow all platforms",
+  },
+  {
+    date: "2026-12-23",
+    pinned: true,
+    title: "GST 111 Class Summary: Morphology & The Morpheme",
+    text: "Dr. Morakinyo Tella taught the definition of morpheme, free and bound morphemes, inflectional vs derivational morphemes, and additive/replacive/zero types. Read the full notes on the Online page.",
+    link: "online.html#class-summaries",
+    linkLabel: "Read GST 111 notes",
+  },
     {
     date: "2026-12-21",
     pinned: true,
