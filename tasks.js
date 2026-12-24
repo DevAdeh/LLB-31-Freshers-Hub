@@ -4,28 +4,36 @@ let filter = "All";
 
 const DEFAULT_TASKS = [
   {
-    id: "gst111-week2-forum",
-    title: "GST 111 Week 2 Forum: Online Learning (Overdue)",
-    course: "GST 111",
-    due: "Dec 21, 2026 (12:01 AM)",
-    done: false,
-    link: "https://lms.ui.edu.ng"
-  },
-  {
-    id: "gst111-week2-activity1",
-    title: "GST 111 Week 2 Activity 1: Read Morphemes notes & slides",
-    course: "GST 111",
-    due: "Before Wed, Dec 23",
-    done: false,
-    link: "https://drive.google.com/drive/folders/0AGTxLMLDHItXUk9PVA"
-  },
-  {
     id: "pos103-week2-forum",
     title: "POS 103 Week 2 Forum: One Problem Government Should Fix",
     course: "POS 103",
-    due: "Dec 24, 2026 (11:59 PM)",
+    due: "24 Dec 2026 (11:59 PM)",
+    done: false,
+    link: "https://lms.ui.edu.ng/mod/forum/view.php?id=26407"
+  },
+  {
+    id: "gst111-week2-forum",
+    title: "GST 111 Week 2 Forum: Online Learning (Overdue)",
+    course: "GST 111",
+    due: "21 Dec 2026 (12:01 AM)",
     done: false,
     link: "https://lms.ui.edu.ng"
+  },
+  {
+    id: "gst111-padlet-intro",
+    title: "GST 111 Week 1 Activity 2C: Introduction Padlet",
+    course: "GST 111",
+    due: "",
+    done: false,
+    link: "https://padlet.com/ayotolaaremu/ui-2026-2027-ecoaches-padlet-s025zzoeg46ux4tjldwu"
+  },
+  {
+    id: "gst111-week2-reading",
+    title: "GST 111 Week 2 Activity 1: Read Morphemes notes & slides",
+    course: "GST 111",
+    due: "Before Wed 23 Dec class",
+    done: false,
+    link: "https://drive.google.com/drive/folders/0AGTxLMLDHItXUk9PVA"
   },
   {
     id: "pul-padlet",
@@ -36,12 +44,28 @@ const DEFAULT_TASKS = [
     link: "https://padlet.com/deborahdadeyemo/legal-aspiration-collage-s026hxzhdcnwcgjdnqvk"
   },
   {
-    id: "gst111-forum",
-    title: "GST 111: Why I Chose UI forum post",
+    id: "gst111-why-ui",
+    title: "GST 111 Week 1 Activity 2B: Why I Chose UI forum post",
     course: "GST 111",
     due: "",
     done: false,
     link: "https://lms.ui.edu.ng/mod/forum/view.php?id=26421"
+  },
+  {
+    id: "pos103-week1-forum",
+    title: "POS 103 Week 1 Forum: If I Ran the Country for a Day",
+    course: "POS 103",
+    due: "",
+    done: false,
+    link: "https://lms.ui.edu.ng"
+  },
+  {
+    id: "ui-evaluation",
+    title: "UI CETeL Student Evaluation Form (every course)",
+    course: "All courses",
+    due: "",
+    done: false,
+    link: "https://docs.google.com/forms/d/e/1FAIpQLSeQ6uv-YDSms9HudQY906dFQoOdvanO-tg_sOKQhDsqOaXg5w/viewform"
   }
 ];
 
