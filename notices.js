@@ -1,4 +1,12 @@
 const NOTICES = [
+        {
+    date: "2026-12-25",
+    pinned: true,
+    title: "🎄 Merry Christmas, Culmen Juris LLB’31!",
+    text: "Wishing every one of you a joyful, restful and peaceful Christmas with the people you love. It's been a busy few weeks — thank you for being such an active class. Take today to rest and recharge, because we have a lot to look forward to. Merry Christmas and happy holidays! — Teejay and Adeh",
+    link: "christmas-2026.png",
+    linkLabel: "View Christmas flyer",
+  },
       {
     date: "2026-12-23",
     pinned: true,
