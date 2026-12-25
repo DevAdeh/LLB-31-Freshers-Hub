@@ -113,6 +113,16 @@ function renderNotices() {
     text.textContent = notice.text;
 
     item.append(meta, title, text);
+            
+                if (notice.image) {
+      const img = document.createElement("img");
+      img.src = notice.image;
+      img.alt = notice.title;
+      img.style.width = "100%";
+      img.style.borderRadius = "12px";
+      img.style.marginTop = "10px";
+      item.append(img);
+                }
 
     if (notice.link) {
       const link = document.createElement("a");
