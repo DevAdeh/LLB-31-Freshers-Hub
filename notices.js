@@ -37,29 +37,8 @@ const NOTICES = [
     link: "https://drive.google.com/drive/folders/0AGTxLMLDHItXUk9PVA",
     linkLabel: "Open GST 111 Week 2 notes",
   },
-  {
-    date: "2026-12-21",
-    pinned: true,
-    title: "POS 103 Week 2 Forum due Thursday",
-    text: "Topic: One Problem Government Should Fix. Due Thursday, 24 December 2026, 11:59 PM on the LMS.",
-    link: "https://lms.ui.edu.ng",
-    linkLabel: "Open LMS forum",
-  },
   
-  {
-    date: "2026-12-19",
-    pinned: true,
-    title: "🏆 Our class name is Culmen Juris LLB’31",
-    text: "Culmen Juris — 'Peak of the Law' won the final vote with 39%. Congratulations, LLB’31!",
-  },
-  {
-    date: "2026-12-19",
-    pinned: true,
-    title: "LMS is back — still check UI Telegram for updates",
-    text: "The LMS is back up. Please still check the official UI freshers Telegram group for class updates and timetable changes.",
-    link: "https://t.me/+AXyUkmJjQchlOGQ0",
-    linkLabel: "Join UI Telegram group",
-  },
+  
   {
     date: "2026-12-19",
     pinned: true,
