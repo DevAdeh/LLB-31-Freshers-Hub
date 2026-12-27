@@ -550,29 +550,34 @@ setupShare();
 enhancePage();
 setupVoteStatus();
 setupExpiry();
+
+// Service worker
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   });
 }
+
+// OneSignal
 window.OneSignalDeferred = window.OneSignalDeferred || [];
-OneSignalDeferred.push(async function(OneSignal) {
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-OneSignalDeferred.push(async function(OneSignal) {
+OneSignalDeferred.push(async function (OneSignal) {
   await OneSignal.init({
     appId: "6393e5d0-e689-41d4-b6f8-3143bb060bf8"
   });
 });
-});
+
+// Enable notifications button
 const notifBtn = document.getElementById("enableNotif");
 if (notifBtn) {
   notifBtn.addEventListener("click", async () => {
     window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(async function(OneSignal) {
+    OneSignalDeferred.push(async function (OneSignal) {
       await OneSignal.Notifications.requestPermission();
     });
   });
 }
+
+// Logout button
 const logoutBtn = document.getElementById("logoutBtn");
 if (logoutBtn) {
   logoutBtn.addEventListener("click", async () => {
@@ -585,3 +590,16 @@ if (logoutBtn) {
     window.location.href = 'login.html';
   });
 }
+
+// Rotating legal maxim in footer
+(function () {
+  const footer = document.querySelector(".site-footer");
+  if (!footer || typeof SITE === "undefined" || !SITE.maxims) return;
+  if (footer.querySelector(".footer-maxim")) return;
+
+  const el = document.createElement("p");
+  el.className = "footer-maxim";
+  const m = SITE.maxims[Math.floor(Date.now() / 86400000) % SITE.maxims.length];
+  el.textContent = `${m.latin} — ${m.meaning}`;
+  footer.insertBefore(el, footer.firstChild);
+})();
