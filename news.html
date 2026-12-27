@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="module" src="auth-check.js"></script>
+  <meta name="theme-color" content="#141012">
+  <title>News & Updates | Culmen Juris LLB’31 Hub</title>
+  <meta name="description" content="Latest news and updates for Culmen Juris LLB’31.">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="update.css">
+  <link rel="manifest" href="manifest.json">
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+</head>
+<body>
+<div class="site-top">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Culmen Juris LLB’31 logo" class="logo">
+      <span>Culmen Juris LLB’31 Hub</span>
+    </a>
+    <button id="logoutBtn" class="btn btn-ghost">Log out</button>
+  </header>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="news.html" aria-current="page">News</a>
+    <a href="tasks.html">Tasks</a>
+    <a href="voice.html">Voice</a>
+    <a href="calendar.html">Dates</a>
+    <a href="checklist.html">Checklist</a>
+    <a href="courses.html">Courses</a>
+    <a href="law-freshers.html">Culmen Juris</a>
+    <a href="contacts.html">Who to ask</a>
+  </nav>
+</div>
+
+<main class="container">
+  <h1 class="page-title">News & Updates</h1>
+  <p class="lead">Announcements from the class and committees. Pinned items appear first.</p>
+  <ul class="notice-list" id="newsList"></ul>
+</main>
+
+<footer class="site-footer">
+  <p>Coded by <a href="https://github.com/DevAdeh" target="_blank" rel="noopener">DevAdeh</a> &middot; <span data-year></span></p>
+  <p class="fine">Culmen Juris ’31</p>
+</footer>
+
+<script src="site.js"></script>
+<script src="notices.js?v=4"></script>
+<script>
+setTimeout(() => {
+  const list = document.getElementById("newsList");
+  if (!list || typeof NOTICES === "undefined") return;
+  list.innerHTML = "";
+  const sorted = [...NOTICES].sort((a, b) => {
+    if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+    return dayStart(b.date) - dayStart(a.date);
+  });
+  sorted.forEach(notice => {
+    const item = document.createElement("li");
+    item.className = notice.pinned ? "notice-item pinned" : "notice-item";
+    item.innerHTML = `
+      <p class="notice-meta">${notice.pinned ? "Pinned · " : ""}${formatShort(dayStart(notice.date))}</p>
+      <h3>${notice.title}</h3>
+      <p>${notice.text}</p>
+      ${notice.image ? `<img src="${notice.image}" alt="" style="width:100%;border-radius:12px;margin-top:10px;">` : ""}
+      ${notice.link ? `<a href="${notice.link}" ${notice.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${notice.linkLabel} →</a>` : ""}
+    `;
+    list.append(item);
+  });
+}, 100);
+</script>
+</body>
+</html>
