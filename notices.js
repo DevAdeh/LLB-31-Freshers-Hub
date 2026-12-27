@@ -1,4 +1,11 @@
 const NOTICES = [
+            {
+    date: "2026-12-26",
+    pinned: true,
+    title: "🎁 Happy Boxing Day from Culmen Juris LLB’31",
+    text: "Christmas finishes, but the celebrations linger on. The gifts and bells may jingle as Christmas celebrations culminate, but they also jingle with love and gratitude in our hearts. And now we can start unboxing the gift boxes, and all that comes with Boxing Day. Happy Boxing Day from all of us in LLB’31 to the general public! — Media and Publicity Committee, Culmen Juris ‘31",
+    image: "boxing-day.png",
+  },
           {
     date: "2026-12-25",
     pinned: true,
