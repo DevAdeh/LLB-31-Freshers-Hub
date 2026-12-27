@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="module" src="auth-check.js"></script>
+  <meta name="theme-color" content="#141012">
+  <title>Culmen Voice | Culmen Juris LLB’31 Hub</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="update.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div class="site-top">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Culmen Juris LLB’31 logo" class="logo">
+      <span>Culmen Juris LLB’31 Hub</span>
+    </a>
+    <button id="logoutBtn" class="btn btn-ghost">Log out</button>
+  </header>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="news.html">News</a>
+    <a href="tasks.html">Tasks</a>
+    <a href="voice.html" aria-current="page">Voice</a>
+    <a href="calendar.html">Dates</a>
+    <a href="checklist.html">Checklist</a>
+    <a href="courses.html">Courses</a>
+    <a href="law-freshers.html">Culmen Juris</a>
+    <a href="contacts.html">Who to ask</a>
+  </nav>
+</div>
+
+<main class="container">
+  <h1 class="page-title">Culmen Voice</h1>
+  <p class="lead">Say it safely. Your concern goes privately to the class reps. You can stay anonymous.</p>
+
+  <div class="panel">
+    <form id="concernForm">
+      <label style="display:block;margin-bottom:6px;font-weight:600;">Category</label>
+      <select id="cCategory" required style="width:100%;padding:10px;margin-bottom:12px;border-radius:8px;border:1px solid var(--line);">
+        <option value="Academics">Academics</option>
+        <option value="Welfare">Welfare</option>
+        <option value="Class Issues">Class Issues</option>
+        <option value="Facilities">Facilities</option>
+        <option value="Suggestions">Suggestions</option>
+      </select>
+
+      <label style="display:block;margin-bottom:6px;font-weight:600;">Message</label>
+      <textarea id="cMessage" required rows="5" placeholder="Write your concern here..." style="width:100%;padding:10px;margin-bottom:12px;border-radius:8px;border:1px solid var(--line);font-family:inherit;"></textarea>
+
+      <label style="display:block;margin-bottom:6px;font-weight:600;">Your name (optional — leave blank to stay anonymous)</label>
+      <input type="text" id="cName" placeholder="Optional" style="width:100%;padding:10px;margin-bottom:12px;border-radius:8px;border:1px solid var(--line);">
+
+      <button type="submit" class="btn" id="cSubmit">Submit concern</button>
+    </form>
+    <p id="cStatus" style="margin-top:10px;font-weight:600;"></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Coded by <a href="https://github.com/DevAdeh" target="_blank" rel="noopener">DevAdeh</a> &middot; <span data-year></span></p>
+  <p class="fine">Culmen Juris ’31</p>
+</footer>
+
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+  const supabase = createClient(
+    'https://ovvabxczsxtilsaojlxa.supabase.co',
+    'sb_publishable_DVn_320ebEwZkOMLUmiDqA_GXL8mVR5'
+  );
+
+  document.getElementById('concernForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = document.getElementById('cStatus');
+    status.textContent = 'Sending...';
+    const category = document.getElementById('cCategory').value;
+    const message = document.getElementById('cMessage').value.trim();
+    const name = document.getElementById('cName').value.trim() || null;
+
+    if (!message) return;
+
+    const { error } = await supabase.from('concerns').insert({ category, message, name });
+
+    if (error) {
+      status.textContent = 'Error: ' + error.message;
+      status.style.color = '#b3122b';
+    } else {
+      status.textContent = '✅ Concern submitted. Thank you.';
+      status.style.color = '#1c7c4a';
+      document.getElementById('concernForm').reset();
+    }
+  });
+</script>
+</body>
+</html>
