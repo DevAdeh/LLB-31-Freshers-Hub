@@ -21,6 +21,14 @@ const NOTICES = [
     link: "law-freshers.html#socials",
     linkLabel: "Follow all platforms",
   },
+            {
+    date: "2026-12-26",
+    pinned: true,
+    title: "📢 LSS Website Registration Guide",
+    text: "LAW STUDENTS' SOCIETY, UNIVERSITY OF IBADAN — OFFICE OF THE ASSISTANT GENERAL SECRETARY, in collaboration with the FRESHMEN HELP DESK. INFORMATION RELEASE: REGISTRATION GUIDE FOR THE LSS WEBSITE. As members of the Faculty commence registration on the newly launched LSS website, kindly follow these steps to create and activate your account: 1. Visit uilss.com. 2. Click Sign Up. 3. Fill in your First Name, Surname, and Other Name(s). 4. Enter your Matriculation Number. 5. Select your Level (Freshmen should select 100 Level). 6. Choose your Mode of Admission. 7. If you are not in 100 Level, select your Chamber. 8. Enter your Phone Number, Email Address, and create a Password. 9. A 6-digit verification code will be sent to your email address. 10. Enter the verification code to confirm your email and activate your account. Important: Ensure your details are accurate, especially your matriculation number and email address. Keep your password safe. For assistance, reach out through the appropriate channels. Thank you. — David ONYEJI, Assistant General Secretary, Law Students' Society, University of Ibadan.",
+    link: "https://uilss.com",
+    linkLabel: "Visit uilss.com",
+  },
   {
     date: "2026-12-23",
     pinned: true,
