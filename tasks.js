@@ -3,6 +3,14 @@ let tasks = [];
 let filter = "All";
 
 const DEFAULT_TASKS = [
+    {
+    id: "pos103-week2-quiz",
+    title: "POS 103 Week 2 Quiz (1 attempt, 15 mins)",
+    course: "POS 103",
+    due: "31 Dec 2026 (11:59 PM)",
+    done: false,
+    link: "https://lms.ui.edu.ng/mod/quiz/view.php?id=26894"
+  },
   {
     id: "pos103-week2-forum",
     title: "POS 103 Week 2 Forum: One Problem Government Should Fix",
