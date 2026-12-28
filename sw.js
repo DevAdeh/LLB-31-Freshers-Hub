@@ -1,4 +1,4 @@
-const CACHE = "llb31-v4";
+const CACHE = "llb31-v5";
 const ASSETS = [
   "index.html",
   "news.html",
