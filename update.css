@@ -353,3 +353,60 @@ body {
   cursor: pointer;
 }
 .share-site-btn:hover { background: var(--wine); color: #fff; border-color: var(--wine); }
+/* ===== GOLD ACCENTS ===== */
+.site-top {
+  border-bottom: 3px solid var(--gold);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.today-banner {
+  border-bottom: 2px solid var(--gold);
+}
+
+.pinned-badge {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.notice-item.pinned {
+  border-left: 5px solid var(--gold);
+}
+
+.maxim {
+  border-left: 5px solid var(--gold);
+}
+
+.card {
+  border-top: 4px solid var(--gold);
+}
+
+.unit {
+  border-bottom: 3px solid var(--gold);
+}
+
+.btn:hover {
+  background: var(--wine-dark);
+}
+
+.quick-actions .qa-icon {
+  background: var(--wine);
+  color: var(--gold);
+}
+
+.footer-maxim {
+  color: var(--gold);
+}
+
+.section h2::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 2px;
+  background: var(--gold);
+  margin-top: 6px;
+  border-radius: 2px;
+}
