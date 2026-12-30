@@ -67,7 +67,6 @@ const SITE = {
     { latin: "Nemo judex sine lege", say: "NEE-moh JOO-deks SY-nee LEE-jee", meaning: "No judge without law.", joke: "No class rep without the class group’s approval." },
   ],
 };
-
 const TZ = "Africa/Lagos";
 
 function formatDate(date) {
@@ -156,7 +155,6 @@ function enhancePage() {
     top.after(bar);
   }
 
-  // Today banner
   if (document.querySelector(".hero") && !document.getElementById("todayBanner")) {
     const hour = new Date().getHours();
     const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
@@ -168,7 +166,6 @@ function enhancePage() {
     if (main) main.prepend(banner);
   }
 
-  // Back to top
   if (!document.getElementById("backToTop")) {
     const btn = document.createElement("button");
     btn.id = "backToTop";
@@ -260,7 +257,6 @@ function setupExpiry() {
     if (dayEnd(el.dataset.hideAfter) < new Date()) el.hidden = true;
   });
 }
-
 /* Toast */
 function showToast(message, type = "ok") {
   let wrap = document.querySelector(".toast-wrap");
@@ -322,7 +318,6 @@ function setupUnreadDot() {
   dot.className = "nav-dot";
   nav.append(dot);
 }
-
 /* SW + Update banner */
 (function () {
   if (!("serviceWorker" in navigator)) return;
@@ -335,4 +330,71 @@ function setupUnreadDot() {
       banner = document.createElement("div");
       banner.className = "update-banner";
       banner.innerHTML = `<span>✨ New update available</span><button id="reloadForUpdate">Reload</button>`;
-      docum
+      document.body.append(banner);
+      banner.querySelector("#reloadForUpdate").addEventListener("click", () => window.location.reload());
+    }
+    banner.classList.add("show");
+  }
+  navigator.serviceWorker.addEventListener("message", (event) => {
+    if (event.data && event.data.type === "UPDATE_AVAILABLE") showBanner();
+  });
+  navigator.serviceWorker.ready.then((registration) => {
+    registration.addEventListener("updatefound", () => {
+      const newWorker = registration.installing;
+      if (!newWorker) return;
+      newWorker.addEventListener("statechange", () => {
+        if (newWorker.state === "installed" && navigator.serviceWorker.controller) showBanner();
+      });
+    });
+  });
+})();
+
+/* OneSignal */
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function (OneSignal) {
+  await OneSignal.init({ appId: "6393e5d0-e689-41d4-b6f8-3143bb060bf8" });
+});
+const notifBtn = document.getElementById("enableNotif");
+if (notifBtn) {
+  notifBtn.addEventListener("click", async () => {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function (OneSignal) {
+      await OneSignal.Notifications.requestPermission();
+    });
+  });
+}
+
+/* Logout */
+const logoutBtn = document.getElementById("logoutBtn");
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", async () => {
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    const supabase = createClient(
+      "https://ovvabxczsxtilsaojlxa.supabase.co",
+      "sb_publishable_DVn_320ebEwZkOMLUmiDqA_GXL8mVR5"
+    );
+    await supabase.auth.signOut();
+    window.location.href = "login.html";
+  });
+}
+
+/* Footer maxim */
+(function () {
+  const footer = document.querySelector(".site-footer");
+  if (!footer || typeof SITE === "undefined" || !SITE.maxims) return;
+  if (footer.querySelector(".footer-maxim")) return;
+  const el = document.createElement("p");
+  el.className = "footer-maxim";
+  const m = SITE.maxims[Math.floor(Date.now() / 86400000) % SITE.maxims.length];
+  el.textContent = `${m.latin} — ${m.meaning}`;
+  footer.insertBefore(el, footer.firstChild);
+})();
+
+setupShare();
+enhancePage();
+setupVoteStatus();
+setupExpiry();
+setupShareSiteButton();
+setupMaximShare();
+setupSavedNote();
+setupUnreadDot();
