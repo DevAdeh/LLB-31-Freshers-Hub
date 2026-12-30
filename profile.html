@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="module" src="auth-check.js"></script>
+  <meta name="theme-color" content="#141012">
+  <title>Profile | Culmen Juris LLB’31 Hub</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="update.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div class="site-top">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Culmen Juris LLB’31 logo" class="logo">
+      <span>Culmen Juris LLB’31 Hub</span>
+    </a>
+    <button id="logoutBtn" class="btn btn-ghost">Log out</button>
+  </header>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="news.html">News</a>
+    <a href="tasks.html">Tasks</a>
+    <a href="voice.html">Voice</a>
+    <a href="calendar.html">Dates</a>
+    <a href="checklist.html">Checklist</a>
+    <a href="courses.html">Courses</a>
+    <a href="law-freshers.html">Culmen Juris</a>
+    <a href="contacts.html">Who to ask</a>
+    <a href="profile.html" aria-current="page">Profile</a>
+  </nav>
+</div>
+
+<main class="container">
+  <h1 class="page-title">Profile</h1>
+  <p class="lead">Your account details and simple settings.</p>
+
+  <div class="panel">
+    <p><strong>Full name:</strong> <span id="pName">Loading...</span></p>
+    <p><strong>Email:</strong> <span id="pEmail">Loading...</span></p>
+    <p><strong>Role:</strong> <span id="pRole">Loading...</span></p>
+  </div>
+
+  <div class="panel">
+    <h3>Change password</h3>
+    <p class="muted">Enter a new password. We will send a reset email to your address.</p>
+    <button type="button" class="btn" id="resetPasswordBtn">Send password reset email</button>
+    <p id="resetStatus" style="margin-top:10px;font-weight:600;"></p>
+  </div>
+
+  <div class="panel">
+    <h3>Account</h3>
+    <button type="button" class="btn btn-ghost" id="logoutBtn2">Log out</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Coded by <a href="https://github.com/DevAdeh" target="_blank" rel="noopener">DevAdeh</a> &middot; <span data-year></span></p>
+  <p class="fine">Culmen Juris ’31</p>
+</footer>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase = createClient(
+  'https://ovvabxczsxtilsaojlxa.supabase.co',
+  'sb_publishable_DVn_320ebEwZkOMLUmiDqA_GXL8mVR5'
+);
+
+const { data: { user } } = await supabase.auth.getUser();
+if (!user) window.location.replace('login.html');
+
+document.getElementById('pEmail').textContent = user.email || '—';
+
+const { data: member } = await supabase
+  .from('members')
+  .select('full_name, role')
+  .eq('user_id', user.id)
+  .single();
+
+document.getElementById('pName').textContent = member?.full_name || 'Learning Colleague';
+document.getElementById('pRole').textContent = member?.role || 'member';
+
+document.getElementById('resetPasswordBtn').onclick = async () => {
+  const status = document.getElementById('resetStatus');
+  status.textContent = 'Sending reset email...';
+  const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+    redirectTo: 'https://llb-31-freshers-hub.vercel.app/login.html'
+  });
+  if (error) {
+    status.textContent = 'Error: ' + error.message;
+    status.style.color = '#b3122b';
+  } else {
+    status.textContent = '✅ Reset email sent. Check your inbox.';
+    status.style.color = '#1c7c4a';
+  }
+};
+
+document.getElementById('logoutBtn2').onclick = async () => {
+  await supabase.auth.signOut();
+  window.location.replace('login.html');
+};
+</script>
+<script src="site.js"></script>
+</body>
+</html>
