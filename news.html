@@ -36,44 +36,197 @@
     <a href="courses.html">Courses</a>
     <a href="law-freshers.html">Culmen Juris</a>
     <a href="contacts.html">Who to ask</a>
+    <a href="profile.html">Profile</a>
   </nav>
 </div>
 
 <main class="container">
   <h1 class="page-title">News & Updates</h1>
   <p class="lead">Announcements from the class and committees. Pinned items appear first.</p>
+
+  <div class="panel">
+    <input type="search" id="newsSearch" placeholder="Search news..." style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);font-size:16px;">
+  </div>
+
+  <div class="chips" id="newsChips">
+    <button class="active" data-cat="All">All</button>
+    <button data-cat="Pinned">Pinned</button>
+    <button data-cat="Urgent">Urgent</button>
+    <button data-cat="Academic">Academic</button>
+    <button data-cat="Social">Social</button>
+  </div>
+
+  <p id="newsMeta" class="muted"></p>
   <ul class="notice-list" id="newsList"></ul>
 </main>
 
 <footer class="site-footer">
   <p>Coded by <a href="https://github.com/DevAdeh" target="_blank" rel="noopener">DevAdeh</a> &middot; <span data-year></span></p>
   <p class="fine">Culmen Juris ’31</p>
+  <div class="quick-footer">
+    <a href="index.html">Home</a>
+    <a href="tasks.html">Tasks</a>
+    <a href="voice.html">Voice</a>
+    <a href="news.html">News</a>
+    <a href="contacts.html">Contacts</a>
+  </div>
 </footer>
 
 <script src="site.js"></script>
-<script src="notices.js?v=4"></script>
-<script>
-setTimeout(() => {
-  const list = document.getElementById("newsList");
-  if (!list || typeof NOTICES === "undefined") return;
+<script src="notices.js?v=6"></script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase = createClient(
+  'https://ovvabxczsxtilsaojlxa.supabase.co',
+  'sb_publishable_DVn_320ebEwZkOMLUmiDqA_GXL8mVR5'
+);
+const { data: { user } } = await supabase.auth.getUser();
+
+let activeCat = "All";
+const list = document.getElementById("newsList");
+const meta = document.getElementById("newsMeta");
+
+function noticeKey(n) { return (n.title || "").slice(0, 60); }
+
+async function loadReactions(keys) {
+  if (!keys.length) return [];
+  const { data } = await supabase
+    .from("notice_reactions")
+    .select("notice_key, emoji, user_id")
+    .in("notice_key", keys);
+  return data || [];
+}
+
+async function renderNews(filter = "") {
+  const f = filter.trim().toLowerCase();
+  const all = (typeof NOTICES !== "undefined" ? NOTICES : []);
+  const sorted = [...all]
+    .filter(n => {
+      const notExpired = !n.expires || dayEnd(n.expires) >= new Date();
+      const started = !n.starts || dayStart(n.starts) <= new Date();
+      return notExpired && started;
+    })
+    .filter(n => {
+      if (activeCat === "All") return true;
+      if (activeCat === "Pinned") return Boolean(n.pinned);
+      return n.category === activeCat;
+    })
+    .filter(n => !f || n.title.toLowerCase().includes(f) || n.text.toLowerCase().includes(f))
+    .sort((a, b) => {
+      if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+      return dayStart(b.date) - dayStart(a.date);
+    });
+
   list.innerHTML = "";
-  const sorted = [...NOTICES].sort((a, b) => {
-    if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
-    return dayStart(b.date) - dayStart(a.date);
+  meta.textContent = `${sorted.length} notice(s)`;
+
+  if (!sorted.length) {
+    list.innerHTML = '<li class="notice-item"><div class="empty-state"><div class="emoji">🔍</div><p>No notices match your search.</p></div></li>';
+    return;
+  }
+
+  const reactions = await loadReactions(sorted.map(noticeKey));
+  const counts = {};
+  reactions.forEach(r => {
+    const k = `${r.notice_key}::${r.emoji}`;
+    counts[k] = (counts[k] || 0) + 1;
   });
+
   sorted.forEach(notice => {
+    const k = noticeKey(notice);
     const item = document.createElement("li");
     item.className = notice.pinned ? "notice-item pinned" : "notice-item";
-    item.innerHTML = `
-      <p class="notice-meta">${notice.pinned ? "Pinned · " : ""}${formatShort(dayStart(notice.date))}</p>
-      <h3>${notice.title}</h3>
-      <p>${notice.text}</p>
-      ${notice.image ? `<img src="${notice.image}" alt="" style="width:100%;border-radius:12px;margin-top:10px;">` : ""}
-      ${notice.link ? `<a href="${notice.link}" ${notice.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${notice.linkLabel} →</a>` : ""}
-    `;
+
+    const metaEl = document.createElement("p");
+    metaEl.className = "notice-meta";
+    metaEl.innerHTML = `${formatShort(dayStart(notice.date))}${notice.category ? ` · ${notice.category}` : ''}${notice.pinned ? ' <span class="pinned-badge">Pinned</span>' : ''}`;
+
+    const title = document.createElement("h3");
+    title.textContent = notice.title;
+
+    const text = document.createElement("p");
+    text.textContent = notice.text;
+
+    item.append(metaEl, title, text);
+
+    if (notice.image) {
+      const img = document.createElement("img");
+      img.src = notice.image;
+      img.alt = notice.title;
+      img.style.width = "100%";
+      img.style.borderRadius = "12px";
+      img.style.marginTop = "10px";
+      item.append(img);
+    }
+
+    if (notice.link) {
+      const link = document.createElement("a");
+      link.href = notice.link;
+      link.textContent = `${notice.linkLabel} →`;
+      if (notice.link.startsWith("http")) {
+        link.target = "_blank";
+        link.rel = "noopener";
+      }
+      item.append(link);
+    }
+
+    // Copy link button
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "copy-link-btn";
+    copyBtn.textContent = "Copy link";
+    copyBtn.onclick = async () => {
+      const url = notice.link
+        ? (notice.link.startsWith("http") ? notice.link : `${location.origin}/${notice.link}`)
+        : location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Link copied ✅");
+      } catch {
+        showToast("Couldn't copy link", "error");
+      }
+    };
+    item.append(copyBtn);
+
+    // Reactions
+    const reactWrap = document.createElement("div");
+    reactWrap.className = "reactions";
+    ["👍", "❤️", "😂"].forEach(emoji => {
+      const btn = document.createElement("button");
+      const count = counts[`${k}::${emoji}`] || 0;
+      const mine = reactions.some(r => r.notice_key === k && r.emoji === emoji && r.user_id === user?.id);
+      btn.textContent = `${emoji} ${count}`;
+      if (mine) btn.classList.add("active");
+      btn.onclick = async () => {
+        if (!user) { showToast("Log in to react", "error"); return; }
+        if (mine) {
+          await supabase.from("notice_reactions").delete()
+            .eq("notice_key", k).eq("emoji", emoji).eq("user_id", user.id);
+        } else {
+          await supabase.from("notice_reactions").insert({ notice_key: k, emoji, user_id: user.id });
+        }
+        renderNews(document.getElementById("newsSearch").value);
+      };
+      reactWrap.append(btn);
+    });
+    item.append(reactWrap);
+
     list.append(item);
   });
-}, 100);
+}
+
+document.getElementById("newsChips").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#newsChips button").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  activeCat = e.target.dataset.cat;
+  renderNews(document.getElementById("newsSearch").value);
+});
+
+document.getElementById("newsSearch").addEventListener("input", e => {
+  renderNews(e.target.value);
+});
+
+renderNews();
 </script>
 </body>
 </html>
