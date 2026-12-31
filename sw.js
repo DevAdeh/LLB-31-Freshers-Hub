@@ -1,22 +1,9 @@
-const CACHE = "llb31-v6";
+const CACHE = "llb31-v7";
 const ASSETS = [
-  "index.html",
-  "news.html",
-  "voice.html",
-  "profile.html",
-  "style.css",
-  "update.css",
-  "site.js",
-  "countdown.js",
-  "notices.js",
-  "calendar.js",
-  "courses.js",
-  "mindset.js",
-  "steps.js",
-  "checklist.js",
-  "welfare.js",
-  "contacts.js",
-  "logo.png"
+  "index.html", "news.html", "voice.html", "profile.html", "wrap.html",
+  "style.css", "update.css", "site.js", "countdown.js", "notices.js",
+  "calendar.js", "courses.js", "mindset.js", "steps.js",
+  "checklist.js", "welfare.js", "wrap.js", "contacts.js", "logo.png"
 ];
 
 self.addEventListener("install", (event) => {
