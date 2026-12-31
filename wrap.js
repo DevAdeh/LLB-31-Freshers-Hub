@@ -1,191 +1,126 @@
 const WRAP = {
-  headline: [
-    { value: "20,351", label: "messages" },
-    { value: "107", label: "people" },
-    { value: "~190k", label: "words typed" },
-    { value: "2,226", label: "media files" },
-    { value: "77", label: "active days" },
-    { value: "10 PM", label: "peak hour" },
+  emojiChamps: [
+    ["Zainabs", 1010],
+    ["Ava", 984],
+    ["Fiyin", 887],
+    ["Shekinah", 877],
+    ["Helen", 719],
   ],
-  weekdays: [
-    ["Mon", 2139],
-    ["Tue", 2413],
-    ["Wed", 3102],
-    ["Thu", 4200],
-    ["Fri", 3356],
-    ["Sat", 3061],
-    ["Sun", 2080],
+  footballTalk: [
+    ["Man U", 51],
+    ["Chelsea", 31],
+    ["Barça", 25],
+    ["Madrid", 7],
+    ["Arsenal", 5],
+    ["Man City", 2],
   ],
-  themes: [
-    ["Courses and classes", 681],
-    ["Thanks and greetings", 663],
-    ["Law content", 632],
-    ["Gist and jokes", 446],
-    ["Portal and fees", 431],
-    ["Notes and assignments", 264],
-    ["Hostel", 194],
-    ["Money and data", 191],
-    ["Exams and results", 179],
-    ["News and updates", 101],
+  mostThankful: [
+    ["Shekinah", 45],
+    ["Ade", 38],
+    ["Enoch", 38],
+    ["Teejay", 32],
+    ["Ghaniyuuu", 30],
   ],
-  slang: [
-    ["dey", 933],
-    ["na", 695],
-    ["sha", 544],
-    ["una", 268],
-    ["sef", 243],
-    ["abi", 163],
-    ["omo", 136],
-    ["abeg", 128],
+  earlyBirds: [
+    ["Zainabs", 47],
+    ["Uthman", 44],
+    ["Ava", 42],
+    ["Ade", 30],
+    ["Ghaniyuuu", 25],
   ],
-  phrases: [
-    ["happy birthday", 151],
-    ["class rep", 85],
-    ["never walk alone", 66],
-    ["LMS portal", 50],
-    ["legal methods", 38],
-    ["acceptance fee", 34],
-    ["legal writing", 34],
-    ["matric number", 30],
+  mostWanted: [
+    ["Ava", 202],
+    ["Ade", 150],
+    ["Zainabs", 134],
+    ["Enoch", 108],
+    ["Ghaniyuuu", 107],
   ],
-  emojis: [
-    ["😂", "2,642"],
-    ["😭", "808"],
-    ["😹", "645"],
-    ["🥲", "464"],
-    ["🌚", "320"],
+  comedyCourt: [
+    { who: "ENOCH", date: "24 DEC", text: "“I can be your Shakespeare... So we shake the world together.”" },
+    { who: "OMOLOLA", date: "25 DEC", text: "“You’re the writer of the writee writin’t you”" },
+    { who: "ولي", date: "23 DEC", text: "“No one flexes a Mickey mouse trophy, bro 😂”" },
+    { who: "GHANIYUUU", date: "24 DEC", text: "“You sound like being here is your only escape from books. 😂”" },
+    { who: "ADESANYA", date: "27 DEC", text: "“Omo. Aura for aura.”" },
   ],
-  days: [
-    ["11 Dec", "1,543", "the record: movies, romance debates and birthdays"],
-    ["3 Dec", "1,479", "class polls, votes and names"],
-    ["5 Dec", "1,208", ""],
-    ["1 Dec", "1,048", ""],
+  wordWatch: [
+    ["Zainabs", 29],
+    ["Success", 29],
+    ["Ade", 28],
+    ["Ava", 19],
+    ["Uthman", 15],
   ],
-  months: [
-    ["October: the launch", "7,921 messages and active on all 31 days. The peak day was 14 October with 1,019 messages."],
-    ["November: the quiet month", "3,105 messages. The peak day was 2 November with 464 messages."],
-    ["December: the explosion", "9,324 messages in just 16 days. The peak day was 11 December with 1,543 messages."],
+  awards: [
+    { title: "CHIEF CROSS-EXAMINER", name: "Ava", note: "438 messages with a question mark" },
+    { title: "LAUGH LORD", name: "Fiyin", note: "485 laughing messages" },
+    { title: "MEDIA MOGUL", name: "Fiyin", note: "324 photos, stickers and other media" },
+    { title: "NIGHT OWL", name: "Enoch", note: "67 messages between midnight and 5 AM" },
+    { title: "LINK PLUG", name: "Ade", note: "31 messages with links" },
   ],
-  words: ["dey", "sha", "law", "class", "school", "people", "thank"],
+  essayWriters: [
+    ["Ava", 507],
+    ["Ade", 414],
+    ["Faithfulness", 314],
+    ["KẼ L Ly", 306],
+    ["Abdulrazaq", 299],
+  ],
+  funnyRecords: [
+    { title: "DESTROYER OF EVIDENCE", name: "Fiyin", note: "48 deleted messages" },
+    { title: "SERIAL EDITOR", name: "Ava", note: "92 edited messages" },
+    { title: "SENIOR ADVOCATE OF LONG TALK", name: "Ava", note: "one message of 507 words" },
+    { title: "STRETCHERRRR OF WORDS", name: "Enoch", note: "71 messages with lettersss draggedddd" },
+  ],
 };
-
-function addHeading(parent, text) {
-  const h = document.createElement("h2");
-  h.textContent = text;
-  parent.append(h);
-}
-
-function renderStats() {
-  const grid = document.getElementById("statGrid");
-  WRAP.headline.forEach((item) => {
-    const box = document.createElement("div");
-    box.className = "stat";
-
-    const value = document.createElement("strong");
-    value.textContent = item.value;
-
-    const label = document.createElement("span");
-    label.textContent = item.label;
-
-    box.append(value, label);
-    grid.append(box);
-  });
-}
 
 function renderBars(targetId, rows) {
   const root = document.getElementById(targetId);
-  const max = Math.max(...rows.map((row) => row[1]));
-
-  rows.forEach(([label, value]) => {
-    const row = document.createElement("div");
-    row.className = "rank-row";
-
-    const name = document.createElement("span");
-    name.className = "rank-label";
-    name.textContent = label;
-
-    const track = document.createElement("div");
-    track.className = "bar";
-
-    const fill = document.createElement("div");
-    fill.className = "bar-fill";
-    fill.style.width = `${Math.round((value / max) * 100)}%`;
-    track.append(fill);
-
-    const number = document.createElement("span");
-    number.className = "rank-value";
-    number.textContent = value.toLocaleString("en-US");
-
-    row.append(name, track, number);
-    root.append(row);
-  });
+  if (!root) return;
+  const max = Math.max(...rows.map(r => r[1]));
+  root.innerHTML = rows.map(([name, value]) => {
+    const percent = Math.round((value / max) * 100);
+    return `
+      <div class="wrap-bar-row">
+        <div class="wrap-bar-top">
+          <span class="wrap-bar-name">${name}</span>
+          <span class="wrap-bar-value">${value}</span>
+        </div>
+        <div class="wrap-bar-track">
+          <div class="wrap-bar-fill" style="width:${percent}%"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
-function renderEmojis() {
-  const root = document.getElementById("emojiRow");
-  WRAP.emojis.forEach(([emoji, count]) => {
-    const box = document.createElement("div");
-    box.className = "emoji-box";
-
-    const big = document.createElement("span");
-    big.className = "emoji";
-    big.textContent = emoji;
-
-    const small = document.createElement("small");
-    small.textContent = count;
-
-    box.append(big, small);
-    root.append(box);
-  });
+function renderQuotes(targetId, rows) {
+  const root = document.getElementById(targetId);
+  if (!root) return;
+  root.innerHTML = rows.map(r => `
+    <div class="wrap-quote-card">
+      <p class="wrap-quote-meta">${r.who}, ${r.date}</p>
+      <p class="wrap-quote-text">${r.text}</p>
+    </div>
+  `).join('');
 }
 
-function renderDays() {
-  const root = document.getElementById("dayList");
-  WRAP.days.forEach(([day, count, note]) => {
-    const item = document.createElement("li");
-    const strong = document.createElement("strong");
-    strong.textContent = `${day}: ${count} messages`;
-    item.append(strong);
-    if (note) {
-      item.append(document.createTextNode(` (${note})`));
-    }
-    root.append(item);
-  });
+function renderAwards(targetId, rows) {
+  const root = document.getElementById(targetId);
+  if (!root) return;
+  root.innerHTML = rows.map(r => `
+    <div class="wrap-award-card">
+      <p class="wrap-award-title">${r.title}</p>
+      <p class="wrap-award-name">${r.name}</p>
+      <p class="wrap-award-note">${r.note}</p>
+    </div>
+  `).join('');
 }
 
-function renderMonths() {
-  const root = document.getElementById("monthList");
-  WRAP.months.forEach(([title, text]) => {
-    const card = document.createElement("article");
-    card.className = "card";
-
-    const h = document.createElement("h3");
-    h.textContent = title;
-
-    const p = document.createElement("p");
-    p.textContent = text;
-
-    card.append(h, p);
-    root.append(card);
-  });
-}
-
-function renderWords() {
-  const root = document.getElementById("wordRow");
-  WRAP.words.forEach((word) => {
-    const chip = document.createElement("span");
-    chip.className = "chip-word";
-    chip.textContent = word;
-    root.append(chip);
-  });
-}
-
-renderStats();
-renderBars("weekdayBars", WRAP.weekdays);
-renderBars("themeBars", WRAP.themes);
-renderBars("slangBars", WRAP.slang);
-renderBars("phraseBars", WRAP.phrases);
-renderEmojis();
-renderDays();
-renderMonths();
-renderWords();
+renderBars("emojiChamps", WRAP.emojiChamps);
+renderBars("footballTalk", WRAP.footballTalk);
+renderBars("mostThankful", WRAP.mostThankful);
+renderBars("earlyBirds", WRAP.earlyBirds);
+renderBars("mostWanted", WRAP.mostWanted);
+renderBars("wordWatch", WRAP.wordWatch);
+renderBars("essayWriters", WRAP.essayWriters);
+renderQuotes("comedyCourt", WRAP.comedyCourt);
+renderAwards("awards", WRAP.awards);
+renderAwards("funnyRecords", WRAP.funnyRecords);
