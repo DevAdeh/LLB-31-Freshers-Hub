@@ -410,3 +410,105 @@ body {
   margin-top: 6px;
   border-radius: 2px;
 }
+/* ===== CLASS WRAP ===== */
+.wrap-verdict {
+  background: #0f6b55;
+  color: #fff;
+  border-left: none;
+}
+.wrap-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #bfe3d6;
+  margin: 0 0 4px;
+}
+.wrap-big {
+  font-family: "Playfair Display", serif;
+  font-size: 2.6rem;
+  margin: 0 0 6px;
+  color: #fff;
+}
+.wrap-sub {
+  margin: 0;
+  color: #e3f3ee;
+}
+
+.wrap-bar-row {
+  margin-bottom: 14px;
+}
+.wrap-bar-top {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+.wrap-bar-value {
+  color: var(--muted);
+}
+.wrap-bar-track {
+  height: 10px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.wrap-bar-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 999px;
+}
+
+.wrap-quotes {
+  display: grid;
+  gap: 10px;
+}
+.wrap-quote-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.wrap-quote-meta {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.wrap-quote-text {
+  margin: 0;
+  font-weight: 500;
+}
+
+.wrap-awards {
+  display: grid;
+  gap: 10px;
+}
+.wrap-award-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.wrap-award-title {
+  margin: 0 0 2px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+.wrap-award-name {
+  margin: 0 0 2px;
+  font-weight: 700;
+  color: var(--wine);
+  font-size: 1.05rem;
+}
+.wrap-award-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
