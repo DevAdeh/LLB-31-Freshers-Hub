@@ -512,26 +512,77 @@ body {
   color: var(--muted);
   font-size: 0.9rem;
 }
-/* ===== DARK / LIGHT MODE ===== */
+/* ===== DARK / LIGHT MODE (Burgundy, Gold & Paper) ===== */
 [data-theme="dark"] {
-  --paper: #0f0d0e;
-  --card: #1a1618;
-  --ink: #f5efef;
-  --muted: #b0a4a8;
-  --line: #2e282a;
-  --blush: #3a1c24;
+  --paper: #120b0d;
+  --card: #1c1114;
+  --ink: #fbf8f6;
+  --muted: #b8a8ac;
+  --line: #332026;
+  --blush: #2e131a;
 }
+
 [data-theme="dark"] body {
   background: var(--paper);
   color: var(--ink);
 }
-[data-theme="dark"] .site-footer {
-  background: #0a0809;
+
+/* Header must stay deep burgundy, never white */
+[data-theme="dark"] .site-top {
+  background: #1a080c;
+  border-bottom: 3px solid var(--gold);
 }
-[data-theme="dark"] .updated-bar {
-  background: #1a1618;
-  color: var(--muted);
+
+[data-theme="dark"] .site-header {
+  background: #1a080c;
 }
+
+[data-theme="dark"] .brand {
+  color: #fbf8f6;
+}
+
+/* Nav links readable on burgundy */
+[data-theme="dark"] .site-nav a {
+  color: #e3d4d7;
+}
+[data-theme="dark"] .site-nav a:hover {
+  color: #ffffff;
+}
+[data-theme="dark"] .site-nav a[aria-current="page"] {
+  background: var(--gold);
+  color: #141012;
+}
+
+/* Header buttons stay burgundy/gold */
+[data-theme="dark"] #logoutBtn,
+[data-theme="dark"] .share-site-btn {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: transparent;
+}
+[data-theme="dark"] #logoutBtn:hover,
+[data-theme="dark"] .share-site-btn:hover {
+  background: var(--wine);
+  color: #fff;
+  border-color: var(--wine);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  font-size: 1rem;
+  cursor: pointer;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+}
+
+/* Cards, panels, lists */
 [data-theme="dark"] .course,
 [data-theme="dark"] .notice-item,
 [data-theme="dark"] .panel,
@@ -544,107 +595,74 @@ body {
   color: var(--ink);
   border-color: var(--line);
 }
-[data-theme="dark"] .site-nav a {
-  color: #d6cbcd;
+
+/* Gold accents stay gold */
+[data-theme="dark"] .card {
+  border-top: 4px solid var(--gold);
 }
-[data-theme="dark"] .site-nav a:hover {
-  color: #fff;
+[data-theme="dark"] .notice-item.pinned {
+  border-left: 5px solid var(--gold);
 }
+[data-theme="dark"] .maxim {
+  border-left: 5px solid var(--gold);
+}
+[data-theme="dark"] .section h2::after {
+  background: var(--gold);
+}
+
+/* Pills / filters */
 [data-theme="dark"] .pill {
   background: var(--card);
   color: var(--ink);
   border-color: var(--line);
 }
 [data-theme="dark"] .pill.active {
-  background: var(--wine);
-  color: #fff;
-  border-color: var(--wine);
-}
-[data-theme="dark"] .hero {
-  background: linear-gradient(165deg, #0a0809, #2a060d);
-}
-[data-theme="dark"] .today-banner {
-  background: var(--wine);
-}
-.theme-toggle {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  width: 34px;
-  height: 34px;
-  font-size: 1rem;
-  cursor: pointer;
-  flex: none;
-  display: grid;
-  place-items: center;
-  color: var(--ink);
-}
-[data-theme="dark"] .theme-toggle {
-  border-color: #4a3a3e;
-  color: #fff;
+  background: var(--gold);
+  color: #141012;
+  border-color: var(--gold);
 }
 
-/* ===== RESUMPTION DROP STYLES ===== */
-.res-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 10px;
-  margin: 14px 0;
+/* Hero countdown stays dark burgundy with gold bottom border */
+[data-theme="dark"] .hero {
+  background: linear-gradient(165deg, #120608, #2a060d);
+  color: #fbf8f6;
 }
-.res-stat {
-  background: var(--ink);
-  color: #fff;
-  padding: 14px 10px;
-  text-align: center;
-  border-radius: 12px;
+[data-theme="dark"] .hero .unit {
+  background: rgba(255, 255, 255, 0.06);
   border-bottom: 3px solid var(--gold);
 }
-.res-stat strong {
-  display: block;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.4rem;
+[data-theme="dark"] .hero .unit span {
+  color: #ffffff;
 }
-.res-stat span {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #cbbfc1;
+[data-theme="dark"] .hero .unit small {
+  color: #d6c5c9;
 }
-.timetable {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
+[data-theme="dark"] .hero .btn-ghost {
+  color: #fbf8f6;
+  border-color: rgba(255, 255, 255, 0.5);
 }
-.timetable th,
-.timetable td {
-  padding: 10px 8px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
+
+/* Today banner */
+[data-theme="dark"] .today-banner {
+  background: var(--wine);
+  color: #fff;
+  border-bottom: 2px solid var(--gold);
 }
-.timetable th {
-  background: var(--blush);
-  color: var(--wine);
-  font-weight: 600;
+[data-theme="dark"] .today-banner span {
+  color: #f3c8c8;
 }
-[data-theme="dark"] .timetable th {
-  background: #2e1a20;
-  color: var(--gold);
-}
-.faq-item {
-  border-bottom: 1px solid var(--line);
-  padding: 10px 0;
-}
-.faq-item summary {
-  font-weight: 600;
-  cursor: pointer;
-}
-.faq-item p {
-  margin: 8px 0 0;
+
+/* Updated bar */
+[data-theme="dark"] .updated-bar {
+  background: #1c1114;
   color: var(--muted);
-  font-size: 0.92rem;
 }
-.guide-grid {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+
+/* Footer stays dark */
+[data-theme="dark"] .site-footer {
+  background: #0c0708;
+  color: #d6cbcd;
+}
+[data-theme="dark"] .site-footer a {
+  color: var(--gold);
 }
