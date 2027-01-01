@@ -398,3 +398,33 @@ setupShareSiteButton();
 setupMaximShare();
 setupSavedNote();
 setupUnreadDot();
+/* Dark/light mode toggle */
+(function setupThemeToggle() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem("llb31-theme");
+  if (saved === "dark") root.setAttribute("data-theme", "dark");
+
+  const header = document.querySelector(".site-header");
+  if (!header || header.querySelector(".theme-toggle")) return;
+
+  const btn = document.createElement("button");
+  btn.className = "theme-toggle";
+  btn.type = "button";
+  btn.setAttribute("aria-label", "Toggle dark mode");
+  btn.textContent = root.getAttribute("data-theme") === "dark" ? "☀️" : "🌙";
+
+  btn.onclick = () => {
+    const isDark = root.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      root.removeAttribute("data-theme");
+      localStorage.setItem("llb31-theme", "light");
+      btn.textContent = "🌙";
+    } else {
+      root.setAttribute("data-theme", "dark");
+      localStorage.setItem("llb31-theme", "dark");
+      btn.textContent = "☀️";
+    }
+  };
+
+  header.append(btn);
+})();
