@@ -1,4 +1,11 @@
 const NOTICES = [
+    {
+    date: "2027-01-01",
+    pinned: true,
+    category: "Social",
+    title: "🎉 Happy New Year, Culmen Juris LLB’31!",
+    text: "Welcome to 2027, everyone! May this year bring us growth, success, good health and countless reasons to smile. May we excel in our academics, achieve our individual goals and continue to support one another throughout this journey. Here's to a year of greater wins, beautiful memories and God's blessings. — Teejay",
+  },
   {
     date: "2026-12-31",
     pinned: true,
@@ -41,24 +48,6 @@ const NOTICES = [
     text: "LAW STUDENTS' SOCIETY, UNIVERSITY OF IBADAN — OFFICE OF THE ASSISTANT GENERAL SECRETARY, in collaboration with the FRESHMEN HELP DESK. INFORMATION RELEASE: REGISTRATION GUIDE FOR THE LSS WEBSITE. As members of the Faculty commence registration on the newly launched LSS website, kindly follow these steps to create and activate your account: 1. Visit uilss.com. 2. Click Sign Up. 3. Fill in your First Name, Surname, and Other Name(s). 4. Enter your Matriculation Number. 5. Select your Level. 6. Choose your Mode of Admission. 7. If you are not in 100 Level, select your Chamber. 8. Enter your Phone Number, Email Address, and create a Password. 9. A 6-digit verification code will be sent to your email. 10. Enter the verification code to confirm your email and activate your account. — David ONYEJI, Assistant General Secretary, LSS, University of Ibadan.",
     link: "https://uilss.com",
     linkLabel: "Visit uilss.com",
-  },
-  {
-    date: "2026-12-23",
-    pinned: true,
-    category: "Academic",
-    title: "GST 111 Class Summary: Morphology & The Morpheme",
-    text: "Dr. Morakinyo Tella taught the definition of morpheme, free and bound morphemes, inflectional vs derivational morphemes, and additive/replacive/zero types. Read the full notes on the Online page.",
-    link: "online.html#class-summaries",
-    linkLabel: "Read GST 111 notes",
-  },
-  {
-    date: "2026-12-21",
-    pinned: true,
-    category: "Academic",
-    title: "GST 111 Week 2: Morphemes + Online Learning forum",
-    text: "Week 2 Activity 1: read the Morphemes notes/slides. Activity 2 forum (Online Learning) was due 21 Dec 12:01 AM — post if you haven't. Live Zoom class: Wed 23 Dec, 4–5 PM.",
-    link: "https://drive.google.com/drive/folders/0AGTxLMLDHItXUk9PVA",
-    linkLabel: "Open GST 111 Week 2 notes",
   },
   {
     date: "2026-12-19",
