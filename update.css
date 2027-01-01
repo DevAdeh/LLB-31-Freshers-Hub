@@ -512,3 +512,139 @@ body {
   color: var(--muted);
   font-size: 0.9rem;
 }
+/* ===== DARK / LIGHT MODE ===== */
+[data-theme="dark"] {
+  --paper: #0f0d0e;
+  --card: #1a1618;
+  --ink: #f5efef;
+  --muted: #b0a4a8;
+  --line: #2e282a;
+  --blush: #3a1c24;
+}
+[data-theme="dark"] body {
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-theme="dark"] .site-footer {
+  background: #0a0809;
+}
+[data-theme="dark"] .updated-bar {
+  background: #1a1618;
+  color: var(--muted);
+}
+[data-theme="dark"] .course,
+[data-theme="dark"] .notice-item,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .card,
+[data-theme="dark"] .quick-actions a,
+[data-theme="dark"] .auth-card,
+[data-theme="dark"] .done-box,
+[data-theme="dark"] .event {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-theme="dark"] .site-nav a {
+  color: #d6cbcd;
+}
+[data-theme="dark"] .site-nav a:hover {
+  color: #fff;
+}
+[data-theme="dark"] .pill {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-theme="dark"] .pill.active {
+  background: var(--wine);
+  color: #fff;
+  border-color: var(--wine);
+}
+[data-theme="dark"] .hero {
+  background: linear-gradient(165deg, #0a0809, #2a060d);
+}
+[data-theme="dark"] .today-banner {
+  background: var(--wine);
+}
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  font-size: 1rem;
+  cursor: pointer;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+[data-theme="dark"] .theme-toggle {
+  border-color: #4a3a3e;
+  color: #fff;
+}
+
+/* ===== RESUMPTION DROP STYLES ===== */
+.res-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.res-stat {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 10px;
+  text-align: center;
+  border-radius: 12px;
+  border-bottom: 3px solid var(--gold);
+}
+.res-stat strong {
+  display: block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.4rem;
+}
+.res-stat span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #cbbfc1;
+}
+.timetable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.timetable th,
+.timetable td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.timetable th {
+  background: var(--blush);
+  color: var(--wine);
+  font-weight: 600;
+}
+[data-theme="dark"] .timetable th {
+  background: #2e1a20;
+  color: var(--gold);
+}
+.faq-item {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.faq-item summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.faq-item p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.guide-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
