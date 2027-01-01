@@ -1,11 +1,12 @@
 const NOTICES = [
     {
-    date: "2027-01-01",
-    pinned: true,
-    category: "Social",
-    title: "🎉 Happy New Year, Culmen Juris LLB’31!",
-    text: "Welcome to 2027, everyone! May this year bring us growth, success, good health and countless reasons to smile. May we excel in our academics, achieve our individual goals and continue to support one another throughout this journey. Here's to a year of greater wins, beautiful memories and God's blessings. — Teejay",
-  },
+  date: "2027-01-01",
+  pinned: true,
+  category: "Social",
+  title: "🎆 Happy New Year 2027, Culmen Juris LLB’31!",
+  text: "As the dynamites erupt in the open sky, the final chapters of 2026 come to a close, welcoming a new day, a new dawn, and a new beginning.\n\nWe simply cannot help but look back at all we’ve been through — our dreams, pursuits, and accomplishments — with a sense of gratitude. Surely, 2026 was an awesome year, filled with lots of memories and God’s goodness.\n\nThis next chapter is one of endless possibilities, lofty dreams, goals, and aspirations. As we are about to begin our journey into the all-time prestigious and extraordinary Faculty of Law, in the first and best university in Nigeria, we anticipate all the beautiful moments that will come with it. We have no doubt that this will be one giant step that paves the way for others.\n\nThus, we welcome the new year with boundless optimism, positivity, and possibilities.\n\nCheers to a New Year!🥂\nCheers to a new beginning!🥂\n\nHappy New Year to you all.\n— From The Media and Publicity Committee, Culmen Juris ‘31.",
+  image: "newyear-2027.png",
+},
   {
     date: "2026-12-31",
     pinned: true,
