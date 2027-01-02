@@ -363,17 +363,15 @@ if (notifBtn) {
     });
   });
 }
-
-/* Logout */
 const logoutBtn = document.getElementById("logoutBtn");
 if (logoutBtn) {
   logoutBtn.addEventListener("click", async () => {
-    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
-    const supabase = createClient(
-      "https://ovvabxczsxtilsaojlxa.supabase.co",
-      "sb_publishable_DVn_320ebEwZkOMLUmiDqA_GXL8mVR5"
-    );
-    await supabase.auth.signOut();
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@neon/neon-js@latest/+esm");
+    const client = createClient({
+      auth: { url: "https://ep-aged-king-bov3i1mn.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth" },
+      dataApi: { url: "https://ep-aged-king-bov3i1mn.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1" }
+    });
+    await client.auth.signOut();
     window.location.href = "login.html";
   });
 }
