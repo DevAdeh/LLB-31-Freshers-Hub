@@ -1,6 +1,6 @@
 // Network-first service worker: visitors always get the newest pages when they are
 // online, and the last saved copy when they are offline. Bump CACHE when you change this file.
-const CACHE = "llb31-v9";
+const CACHE = "llb31-v10";
 const ASSETS = [
   "index.html", "news.html", "profile.html", "wrap.html",
   "style.css", "update.css", "site.js", "countdown.js", "notices.js",
