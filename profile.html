@@ -88,18 +88,18 @@
 </footer>
 
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const supabase = createClient(
-  'https://ovvabxczsxtilsaojlxa.supabase.co',
-  'sb_publishable_DVn_320ebEwZkOMLUmiDqA_GXL8mVR5'
-);
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@neon/neon-js@latest/+esm';
+const client = createClient({
+  auth: { url: 'https://ep-aged-king-bov3i1mn.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth' },
+  dataApi: { url: 'https://ep-aged-king-bov3i1mn.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1' }
+});
 
-const { data: { user } } = await supabase.auth.getUser();
+const { data: { user } } = await client.auth.getUser();
 if (!user) window.location.replace('login.html');
 
 document.getElementById('pEmail').textContent = user.email || '—';
 
-const { data: member } = await supabase
+const { data: member } = await client
   .from('members')
   .select('full_name, role')
   .eq('user_id', user.id)
@@ -118,7 +118,7 @@ document.getElementById('pRole').textContent = member?.role || 'member';
 document.getElementById('resetPasswordBtn').onclick = async () => {
   const status = document.getElementById('resetStatus');
   status.textContent = 'Sending reset email...';
-  const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+  const { error } = await client.auth.resetPasswordForEmail(user.email, {
     redirectTo: 'https://llb-31-freshers-hub.vercel.app/login.html'
   });
   if (error) {
@@ -131,7 +131,7 @@ document.getElementById('resetPasswordBtn').onclick = async () => {
 };
 
 document.getElementById('logoutBtn2').onclick = async () => {
-  await supabase.auth.signOut();
+  await client.auth.signOut();
   window.location.replace('login.html');
 };
 </script>
