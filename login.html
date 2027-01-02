@@ -70,11 +70,20 @@
   </div>
 
   <script type="module">
-    import { createClient } from 'https://cdn.jsdelivr.net/npm/@neon/neon-js@latest/+esm';
-    const client = createClient({
-      auth: { url: 'https://ep-aged-king-bov3i1mn.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth' },
-      dataApi: { url: 'https://ep-aged-king-bov3i1mn.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1' }
-    });
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const client = createClient(
+      'https://ep-aged-king-bov3i1mn.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1',
+      'public-anon-key',
+      {
+        auth: {
+          storageKey: 'neon-auth-token',
+          autoRefreshToken: true,
+          persistSession: true,
+          detectSessionInUrl: true
+        }
+      }
+    );
 
     const CLASS_PASSCODE = 'LLB31-UI-2026';
 
@@ -89,14 +98,19 @@
       status.className = 'auth-status';
       status.textContent = 'Logging in...';
 
-      const { error } = await client.auth.signInWithPassword({ email, password });
-      if (error) {
+      try {
+        const { error } = await client.auth.signInWithPassword({ email, password });
+        if (error) {
+          status.className = 'auth-status error';
+          status.textContent = 'Login failed: ' + error.message;
+        } else {
+          status.className = 'auth-status ok';
+          status.textContent = 'Welcome back! Redirecting...';
+          window.location.replace('index.html');
+        }
+      } catch (err) {
         status.className = 'auth-status error';
-        status.textContent = 'Login failed: ' + error.message;
-      } else {
-        status.className = 'auth-status ok';
-        status.textContent = 'Welcome back! Redirecting...';
-        window.location.replace('index.html');
+        status.textContent = 'Login error: ' + err.message;
       }
     });
 
@@ -117,31 +131,36 @@
 
       status.textContent = 'Creating account...';
 
-      const { data, error } = await client.auth.signUp({
-        email,
-        password,
-        options: { data: { full_name: name } }
-      });
-
-      if (error) {
-        status.className = 'auth-status error';
-        status.textContent = 'Sign up failed: ' + error.message;
-        return;
-      }
-
-      if (data.user) {
-        await client.from('members').insert({
-          user_id: data.user.id,
-          email: email,
-          full_name: name,
-          role: 'member',
-          approved: true
+      try {
+        const { data, error } = await client.auth.signUp({
+          email,
+          password,
+          options: { data: { full_name: name } }
         });
-      }
 
-      status.className = 'auth-status ok';
-      status.textContent = 'Account created! You can now log in above.';
-      document.getElementById('signupForm').reset();
+        if (error) {
+          status.className = 'auth-status error';
+          status.textContent = 'Sign up failed: ' + error.message;
+          return;
+        }
+
+        if (data.user) {
+          await client.from('members').insert({
+            user_id: data.user.id,
+            email: email,
+            full_name: name,
+            role: 'member',
+            approved: true
+          });
+        }
+
+        status.className = 'auth-status ok';
+        status.textContent = 'Account created! You can now log in above.';
+        document.getElementById('signupForm').reset();
+      } catch (err) {
+        status.className = 'auth-status error';
+        status.textContent = 'Sign up error: ' + err.message;
+      }
     });
   </script>
 </body>
