@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Culmen Voice | Culmen Juris LLB’31 Hub">
   <meta property="og:description" content="Say it safely. Your concern goes privately to the class reps. You can stay anonymous.">
-  <meta property="og:image" content="https://llb-31-freshers-hub.vercel.app/og-voice.png">
+  <meta property="og:image" content="https://llb-31-freshers-hub.vercel.app/og-image.png">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,11 +93,11 @@
 </footer>
 
 <script type="module">
-  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-  const supabase = createClient(
-    'https://ovvabxczsxtilsaojlxa.supabase.co',
-    'sb_publishable_DVn_320ebEwZkOMLUmiDqA_GXL8mVR5'
-  );
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@neon/neon-js@latest/+esm';
+  const client = createClient({
+    auth: { url: 'https://ep-aged-king-bov3i1mn.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth' },
+    dataApi: { url: 'https://ep-aged-king-bov3i1mn.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1' }
+  });
 
   document.getElementById('concernForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -108,7 +108,7 @@
     const name = document.getElementById('cName').value.trim() || null;
     if (!message) return;
 
-    const { error } = await supabase.from('concerns').insert({ category, message, name });
+    const { error } = await client.from('concerns').insert({ category, message, name });
 
     if (error) {
       status.textContent = 'Error: ' + error.message;
