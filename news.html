@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="News & Updates | Culmen Juris LLB’31 Hub">
   <meta property="og:description" content="Latest news and updates for Culmen Juris LLB’31.">
-  <meta property="og:image" content="https://llb-31-freshers-hub.vercel.app/og-news.png">
+  <meta property="og:image" content="https://llb-31-freshers-hub.vercel.app/og-image.png">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,12 +88,12 @@
 <script src="site.js"></script>
 <script src="notices.js?v=6"></script>
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const supabase = createClient(
-  'https://ovvabxczsxtilsaojlxa.supabase.co',
-  'sb_publishable_DVn_320ebEwZkOMLUmiDqA_GXL8mVR5'
-);
-const { data: { user } } = await supabase.auth.getUser();
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@neon/neon-js@latest/+esm';
+const client = createClient({
+  auth: { url: 'https://ep-aged-king-bov3i1mn.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth' },
+  dataApi: { url: 'https://ep-aged-king-bov3i1mn.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1' }
+});
+const { data: { user } } = await client.auth.getUser();
 
 let activeCat = "All";
 const list = document.getElementById("newsList");
@@ -103,7 +103,7 @@ function noticeKey(n) { return (n.title || "").slice(0, 60); }
 
 async function loadReactions(keys) {
   if (!keys.length) return [];
-  const { data } = await supabase
+  const { data } = await client
     .from("notice_reactions")
     .select("notice_key, emoji, user_id")
     .in("notice_key", keys);
@@ -211,10 +211,10 @@ async function renderNews(filter = "") {
       btn.onclick = async () => {
         if (!user) { showToast("Log in to react", "error"); return; }
         if (mine) {
-          await supabase.from("notice_reactions").delete()
+          await client.from("notice_reactions").delete()
             .eq("notice_key", k).eq("emoji", emoji).eq("user_id", user.id);
         } else {
-          await supabase.from("notice_reactions").insert({ notice_key: k, emoji, user_id: user.id });
+          await client.from("notice_reactions").insert({ notice_key: k, emoji, user_id: user.id });
         }
         renderNews(document.getElementById("newsSearch").value);
       };
