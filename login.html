@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="update.css">
   <style>
     body { background: linear-gradient(165deg, #141012, #3d0a14); min-height: 100vh; display: grid; place-items: center; padding: 20px 16px; }
     .auth-wrap { width: 100%; max-width: 420px; }
@@ -69,15 +70,15 @@
   </div>
 
   <script type="module">
-    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-    const supabase = createClient(
-      'https://ovvabxczsxtilsaojlxa.supabase.co',
-      'sb_publishable_DVn_320ebEwZkOMLUmiDqA_GXL8mVR5'
-    );
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@neon/neon-js@latest/+esm';
+    const client = createClient({
+      auth: { url: 'https://ep-aged-king-bov3i1mn.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth' },
+      dataApi: { url: 'https://ep-aged-king-bov3i1mn.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1' }
+    });
 
     const CLASS_PASSCODE = 'LLB31-UI-2026';
 
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await client.auth.getSession();
     if (session) window.location.replace('index.html');
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -88,7 +89,7 @@
       status.className = 'auth-status';
       status.textContent = 'Logging in...';
 
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { error } = await client.auth.signInWithPassword({ email, password });
       if (error) {
         status.className = 'auth-status error';
         status.textContent = 'Login failed: ' + error.message;
@@ -116,7 +117,7 @@
 
       status.textContent = 'Creating account...';
 
-      const { data, error } = await supabase.auth.signUp({
+      const { data, error } = await client.auth.signUp({
         email,
         password,
         options: { data: { full_name: name } }
@@ -129,7 +130,7 @@
       }
 
       if (data.user) {
-        await supabase.from('members').insert({
+        await client.from('members').insert({
           user_id: data.user.id,
           email: email,
           full_name: name,
