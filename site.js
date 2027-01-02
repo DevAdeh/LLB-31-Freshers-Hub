@@ -14,7 +14,7 @@ const SITE = {
     telegramArchive: "https://t.me/+5skgudvc2fBjNjg0",
     github: "https://github.com/DevAdeh",
   },
-  lastUpdated: "2026-12-31",
+  lastUpdated: "2027-1-2",
   session: "2026/2027",
   events: [
     { id: "gst111-week2-vc", title: "GST 111 Week 2 Video Conference", start: "2026-12-23", end: "2026-12-23", text: "Topic: Morphemes in English Grammar. Live via Zoom, 4:00–5:00 PM.", linkLabel: "Join Zoom", link: "https://us06web.zoom.us/meeting/register/lz9mAxTqTyGycNnX-2vpg" },
@@ -366,11 +366,19 @@ if (notifBtn) {
 const logoutBtn = document.getElementById("logoutBtn");
 if (logoutBtn) {
   logoutBtn.addEventListener("click", async () => {
-    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@neon/neon-js@latest/+esm");
-    const client = createClient({
-      auth: { url: "https://ep-aged-king-bov3i1mn.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth" },
-      dataApi: { url: "https://ep-aged-king-bov3i1mn.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1" }
-    });
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    const client = createClient(
+      "https://ep-aged-king-bov3i1mn.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1",
+      "public-anon-key",
+      {
+        auth: {
+          storageKey: "neon-auth-token",
+          autoRefreshToken: true,
+          persistSession: true,
+          detectSessionInUrl: true
+        }
+      }
+    );
     await client.auth.signOut();
     window.location.href = "login.html";
   });
