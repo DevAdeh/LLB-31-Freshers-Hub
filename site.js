@@ -366,19 +366,11 @@ if (notifBtn) {
 const logoutBtn = document.getElementById("logoutBtn");
 if (logoutBtn) {
   logoutBtn.addEventListener("click", async () => {
-    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
-    const client = createClient(
-      "https://ep-aged-king-bov3i1mn.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1",
-      "public-anon-key",
-      {
-        auth: {
-          storageKey: "neon-auth-token",
-          autoRefreshToken: true,
-          persistSession: true,
-          detectSessionInUrl: true
-        }
-      }
-    );
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@neon/neon-js/supabase/+esm");
+    const client = createClient({
+      auth: { url: "https://ep-aged-king-bov3i1mn.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth" },
+      dataApi: { url: "https://ep-aged-king-bov3i1mn.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1" }
+    });
     await client.auth.signOut();
     window.location.href = "login.html";
   });
