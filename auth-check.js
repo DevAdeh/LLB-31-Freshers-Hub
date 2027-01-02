@@ -1,11 +1,15 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@neon/neon-js@latest/+esm';
 
-const supabase = createClient(
-  'https://ovvabxczsxtilsaojlxa.supabase.co',
-  'sb_publishable_DVn_320ebEwZkOMLUmiDqA_GXL8mVR5'
-);
+const client = createClient({
+  auth: {
+    url: 'https://ep-aged-king-bov3i1mn.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth'
+  },
+  dataApi: {
+    url: 'https://ep-aged-king-bov3i1mn.apirest.c-11.us-east-2.aws.neon.tech/neondb/rest/v1'
+  }
+});
 
-const { data: { session } } = await supabase.auth.getSession();
+const { data: { session } } = await client.auth.getSession();
 if (!session) {
   window.location.href = 'login.html';
 }
